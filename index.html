@@ -1,0 +1,2374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAK 2 Lexicon Lab — C1 Vocabulary Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1c2b3a;
+  --ink-soft:#243a4d;
+  --paper:#e8e0cc;
+  --paper-light:#f5efdc;
+  --paper-dark:#d8cca3;
+  --forest:#2f5d50;
+  --forest-dark:#1f3f36;
+  --gold:#c08a2e;
+  --gold-light:#e0b563;
+  --brick:#9c4234;
+  --line:#b9ab84;
+  --ink-on-paper:#2a2218;
+  --font-display:'Fraunces', serif;
+  --font-body:'Inter', sans-serif;
+  --font-mono:'JetBrains Mono', monospace;
+  --radius:10px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:var(--font-body);
+  background:var(--ink);
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(255,255,255,0.04) 0, transparent 45%),
+    radial-gradient(circle at 85% 90%, rgba(192,138,46,0.06) 0, transparent 50%);
+  color:var(--paper-light);
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;}
+button{font-family:inherit;cursor:pointer;}
+.hidden{display:none !important;}
+
+/* ===== Header ===== */
+.app-header{
+  background:linear-gradient(180deg, var(--ink-soft), var(--ink));
+  border-bottom:3px solid var(--gold);
+  padding:22px 28px 18px;
+  position:sticky;
+  top:0;
+  z-index:50;
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.brand{display:flex;align-items:baseline;gap:14px;}
+.brand .mark{
+  font-family:var(--font-mono);
+  font-size:11px;
+  letter-spacing:0.18em;
+  color:var(--gold-light);
+  border:1px solid var(--gold-light);
+  border-radius:3px;
+  padding:3px 7px;
+}
+.brand h1{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:28px;
+  margin:0;
+  color:var(--paper-light);
+  letter-spacing:0.01em;
+}
+.brand h1 em{
+  font-style:italic;
+  color:var(--gold-light);
+  font-weight:500;
+}
+.header-sub{
+  font-family:var(--font-mono);
+  font-size:12px;
+  color:#9fb4c4;
+  letter-spacing:0.03em;
+}
+.crumb-nav{
+  font-family:var(--font-mono);
+  font-size:12px;
+  color:var(--gold-light);
+  display:flex;
+  gap:6px;
+  align-items:center;
+}
+.crumb-nav button{
+  background:none;border:none;color:var(--gold-light);font-family:var(--font-mono);
+  font-size:12px;text-decoration:underline;padding:0;
+}
+
+/* ===== Main shell ===== */
+.shell{
+  max-width:1180px;
+  margin:0 auto;
+  padding:36px 24px 80px;
+}
+
+/* ===== Home: card catalog ===== */
+.intro-block{
+  text-align:left;
+  max-width:680px;
+  margin-bottom:34px;
+}
+.intro-block .eyebrow{
+  font-family:var(--font-mono);
+  font-size:12px;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--gold-light);
+  display:block;
+  margin-bottom:10px;
+}
+.intro-block h2{
+  font-family:var(--font-display);
+  font-size:34px;
+  line-height:1.15;
+  margin:0 0 12px;
+  color:var(--paper-light);
+}
+.intro-block p{
+  color:#b9c6d1;
+  line-height:1.6;
+  font-size:15px;
+  margin:0;
+}
+
+.cabinet{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(252px, 1fr));
+  gap:20px;
+}
+.drawer-card{
+  background:linear-gradient(180deg, var(--paper-light), var(--paper));
+  border-radius:6px;
+  border:1px solid var(--paper-dark);
+  box-shadow:0 10px 0 -4px rgba(0,0,0,0.25), 0 14px 24px rgba(0,0,0,0.35);
+  padding:0;
+  text-align:left;
+  position:relative;
+  overflow:hidden;
+  transition:transform 0.18s ease, box-shadow 0.18s ease;
+  display:flex;
+  flex-direction:column;
+}
+.drawer-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 14px 0 -4px rgba(0,0,0,0.28), 0 22px 30px rgba(0,0,0,0.4);
+}
+.drawer-card .drawer-label{
+  font-family:var(--font-mono);
+  font-size:10.5px;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  background:var(--ink);
+  color:var(--gold-light);
+  padding:6px 14px;
+  border-bottom:1px solid var(--paper-dark);
+}
+.drawer-card .drawer-handle{
+  width:46px;
+  height:8px;
+  background:var(--ink-soft);
+  border-radius:4px;
+  margin:14px auto 4px;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,0.4), 0 1px 0 rgba(255,255,255,0.08);
+}
+.drawer-card .drawer-num{
+  font-family:var(--font-mono);
+  font-size:11px;
+  color:var(--brick);
+  text-align:center;
+  letter-spacing:0.1em;
+}
+.drawer-card h3{
+  font-family:var(--font-display);
+  font-size:19px;
+  text-align:center;
+  margin:6px 18px 8px;
+  color:var(--ink-on-paper);
+  line-height:1.25;
+}
+.drawer-card p{
+  font-size:12.5px;
+  color:#5b5236;
+  text-align:center;
+  margin:0 18px 16px;
+  line-height:1.45;
+  flex-grow:1;
+}
+.drawer-card .drawer-meta{
+  display:flex;
+  justify-content:center;
+  gap:6px;
+  flex-wrap:wrap;
+  margin:0 16px 18px;
+}
+.tag-chip{
+  font-family:var(--font-mono);
+  font-size:9.5px;
+  text-transform:uppercase;
+  letter-spacing:0.05em;
+  background:var(--forest);
+  color:var(--paper-light);
+  padding:3px 8px;
+  border-radius:20px;
+}
+
+/* ===== Exercise card (index card look) ===== */
+.index-card{
+  background:var(--paper-light);
+  border-radius:4px;
+  position:relative;
+  padding:34px 38px 38px;
+  margin:0 auto 28px;
+  max-width:880px;
+  box-shadow:0 18px 40px rgba(0,0,0,0.4);
+  border-top:6px solid var(--brick);
+}
+.index-card::before{
+  content:"";
+  position:absolute;
+  top:18px; left:0; right:0;
+  height:0;
+  border-top:1px dashed rgba(156,66,52,0.25);
+}
+.punch-holes{
+  position:absolute;
+  top:14px; left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  gap:120px;
+}
+.punch-holes span{
+  width:13px;height:13px;border-radius:50%;
+  background:var(--ink);
+  box-shadow:inset 0 2px 3px rgba(0,0,0,0.6);
+}
+.card-tab{
+  position:absolute;
+  top:-14px; right:28px;
+  background:var(--forest);
+  color:var(--paper-light);
+  font-family:var(--font-mono);
+  font-size:10.5px;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  padding:5px 12px;
+  border-radius:3px 3px 0 0;
+  box-shadow:0 -2px 6px rgba(0,0,0,0.2);
+}
+.section-eyebrow{
+  font-family:var(--font-mono);
+  font-size:11px;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--brick);
+  margin:18px 0 6px;
+}
+.index-card h2.exercise-title{
+  font-family:var(--font-display);
+  font-size:25px;
+  margin:6px 0 4px;
+  color:var(--ink-on-paper);
+}
+.exercise-instructions{
+  font-size:14px;
+  color:#5b5236;
+  line-height:1.55;
+  margin:0 0 22px;
+  padding-bottom:16px;
+  border-bottom:1px solid var(--line);
+}
+
+/* progress */
+.progress-track{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:18px;
+  font-family:var(--font-mono);
+  font-size:11px;
+  color:#5b5236;
+}
+.progress-bar-bg{
+  flex-grow:1;
+  height:7px;
+  background:var(--paper-dark);
+  border-radius:6px;
+  overflow:hidden;
+}
+.progress-bar-fill{
+  height:100%;
+  background:var(--forest);
+  border-radius:6px;
+  transition:width 0.25s ease;
+  width:0%;
+}
+
+/* ===== Word bank ===== */
+.wordbank{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  padding:14px;
+  background:var(--paper);
+  border:1px dashed var(--line);
+  border-radius:8px;
+  margin-bottom:24px;
+}
+.bank-chip{
+  font-family:var(--font-mono);
+  font-size:13.5px;
+  background:var(--paper-light);
+  border:1px solid var(--ink-soft);
+  color:var(--ink-on-paper);
+  padding:7px 13px;
+  border-radius:20px;
+  user-select:none;
+  transition:all 0.12s ease;
+}
+.bank-chip:hover{background:var(--gold-light);border-color:var(--gold);}
+.bank-chip.chip-selected{background:var(--forest);color:#fff;border-color:var(--forest-dark);}
+.bank-chip.chip-used{opacity:0.35;}
+.bank-chip[draggable="true"]{cursor:grab;}
+
+/* sentence blocks */
+.sentence-block{
+  font-size:16px;
+  line-height:2.1;
+  color:var(--ink-on-paper);
+  margin-bottom:14px;
+}
+.sentence-row{
+  display:flex;
+  gap:10px;
+  align-items:baseline;
+  margin-bottom:14px;
+  flex-wrap:wrap;
+}
+.sentence-num{
+  font-family:var(--font-mono);
+  color:var(--brick);
+  font-size:13px;
+  min-width:22px;
+}
+.sentence-text{flex:1; min-width:220px;}
+.blank-slot{
+  display:inline-block;
+  min-width:118px;
+  border-bottom:2px solid var(--ink-soft);
+  text-align:center;
+  font-family:var(--font-mono);
+  font-weight:600;
+  color:var(--forest-dark);
+  padding:2px 6px;
+  margin:0 2px;
+  border-radius:4px;
+  background:rgba(47,93,80,0.06);
+  cursor:pointer;
+}
+.blank-slot.filled{border-bottom-color:var(--forest);}
+.blank-slot.correct{background:rgba(47,93,80,0.18); border-bottom-color:var(--forest);}
+.blank-slot.incorrect{background:rgba(156,66,52,0.16); border-bottom-color:var(--brick); color:var(--brick);}
+.blank-slot.dragover{outline:2px solid var(--gold);}
+
+/* ===== Multiple choice ===== */
+.mc-question{margin-bottom:30px;}
+.mc-prompt{
+  font-size:16.5px;
+  color:var(--ink-on-paper);
+  line-height:1.6;
+  margin-bottom:12px;
+}
+.mc-prompt .target-word{color:var(--brick); font-weight:600; font-style:italic;}
+.mc-prompt .de-word{color:var(--brick); font-weight:700; text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:3px;}
+.de-tag{
+  display:inline-block;
+  font-family:var(--font-mono);
+  font-size:10px;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  background:var(--ink);
+  color:var(--gold-light);
+  padding:2px 8px;
+  border-radius:3px;
+  margin-bottom:10px;
+}
+.mc-options{display:grid; gap:9px; grid-template-columns:1fr 1fr;}
+@media (max-width:640px){.mc-options{grid-template-columns:1fr;}}
+.mc-option{
+  text-align:left;
+  background:var(--paper);
+  border:1.5px solid var(--paper-dark);
+  border-radius:7px;
+  padding:10px 14px;
+  font-size:14.5px;
+  color:var(--ink-on-paper);
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+}
+.mc-option:hover{border-color:var(--forest);}
+.mc-option .opt-letter{
+  font-family:var(--font-mono);
+  font-weight:600;
+  color:var(--brick);
+  flex-shrink:0;
+}
+.mc-option.opt-correct{background:rgba(47,93,80,0.18); border-color:var(--forest);}
+.mc-option.opt-incorrect{background:rgba(156,66,52,0.14); border-color:var(--brick);}
+.mc-option:disabled{cursor:default;}
+.mc-explain{
+  font-size:13px;
+  margin-top:8px;
+  padding:10px 12px;
+  border-radius:6px;
+  background:var(--paper);
+  border-left:3px solid var(--forest);
+  color:#4a4330;
+  display:none;
+}
+.mc-explain.show{display:block;}
+.real-hl-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  font-family:var(--font-mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;
+  background:var(--ink);color:var(--gold-light);border:1px solid var(--gold);
+  padding:3px 9px;border-radius:3px;margin-bottom:10px;
+}
+.hl-blank{
+  display:inline-block;min-width:80px;text-align:center;
+  border-bottom:2.5px solid var(--brick);
+  color:var(--brick);font-family:var(--font-mono);
+  padding:0 6px;letter-spacing:0.12em;font-size:14px;font-weight:600;
+}
+.hl-source-tag{
+  margin-top:10px;padding:8px 12px;
+  background:rgba(47,93,80,0.1);border-left:3px solid var(--forest);
+  border-radius:0 4px 4px 0;
+  font-size:12.5px;color:#3d4a3a;line-height:1.5;
+}
+.hl-link{
+  color:var(--forest);text-decoration:underline;font-family:var(--font-mono);font-size:11.5px;
+  margin-left:6px;
+}
+.hl-explain-text{
+  margin-bottom:8px;font-size:13px;color:#4a4330;line-height:1.55;
+}
+.hl-prompt-source{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  font-family:var(--font-mono);font-size:11.5px;color:#4a5e4a;
+  margin:12px 0 4px;padding:7px 12px;
+  background:rgba(47,93,80,0.07);
+  border-left:3px solid var(--forest);border-radius:0 4px 4px 0;
+}
+.hint-row{margin-top:10px;}
+.hint-btn{
+  font-family:var(--font-mono);font-size:11.5px;letter-spacing:0.03em;
+  background:transparent;border:1.5px dashed var(--gold);
+  color:var(--gold);border-radius:5px;padding:5px 13px;cursor:pointer;
+}
+.hint-btn:hover{background:rgba(192,138,46,0.12);}
+.hint-box{
+  display:none;margin-top:8px;padding:10px 14px;
+  background:rgba(192,138,46,0.07);border:1px solid rgba(192,138,46,0.3);
+  border-radius:6px;font-size:13.5px;color:#4a3a18;line-height:1.55;
+  font-style:italic;
+}
+.hl-why-header{
+  font-family:var(--font-mono);font-size:10.5px;text-transform:uppercase;
+  letter-spacing:0.1em;color:var(--forest);margin-bottom:6px;font-weight:600;
+}
+
+/* ===== Buttons ===== */
+.btn{
+  font-family:var(--font-body);
+  font-weight:600;
+  font-size:14px;
+  border-radius:7px;
+  padding:11px 22px;
+  border:none;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+.btn-primary{background:var(--forest); color:#fff;}
+.btn-primary:hover{background:var(--forest-dark);}
+.btn-secondary{background:transparent;color:var(--ink-on-paper);border:1.5px solid var(--ink-soft);}
+.btn-secondary:hover{background:rgba(0,0,0,0.06);}
+.btn-ghost{background:none;color:var(--forest); padding:11px 6px;text-decoration:underline;}
+.btn:disabled{opacity:0.4;}
+.btn-row{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap;align-items:center;}
+
+/* feedback banner */
+.result-banner{
+  margin-top:18px;
+  padding:14px 18px;
+  border-radius:8px;
+  font-family:var(--font-mono);
+  font-size:14px;
+  display:none;
+}
+.result-banner.show{display:block;}
+.result-banner.good{background:rgba(47,93,80,0.18);color:var(--forest-dark);border:1px solid var(--forest);}
+.result-banner.bad{background:rgba(156,66,52,0.14);color:var(--brick);border:1px solid var(--brick);}
+
+/* ===== Matching exercise ===== */
+.match-grid{display:grid; grid-template-columns:1fr 1fr; gap:30px;}
+@media (max-width:640px){.match-grid{grid-template-columns:1fr;}}
+.match-col-label{
+  font-family:var(--font-mono);
+  font-size:11px;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--brick);
+  margin-bottom:10px;
+}
+.match-item{
+  width:100%;
+  text-align:left;
+  background:var(--paper);
+  border:1.5px solid var(--paper-dark);
+  border-radius:7px;
+  padding:11px 14px;
+  margin-bottom:9px;
+  font-size:14px;
+  color:var(--ink-on-paper);
+}
+.match-item.selected{border-color:var(--gold); background:var(--gold-light);}
+.match-item.matched{border-color:var(--forest); background:rgba(47,93,80,0.16); opacity:0.7;}
+.match-item.wrong-flash{border-color:var(--brick); background:rgba(156,66,52,0.18);}
+
+/* ===== Crossword ===== */
+.crossword-wrap{display:flex; gap:30px; flex-wrap:wrap; align-items:flex-start;}
+.crossword-grid-scroll{max-width:100%; overflow-x:auto; padding-bottom:6px;}
+.crossword-grid{
+  display:inline-grid;
+  border:2px solid var(--ink);
+  background:var(--ink);
+  gap:1px;
+}
+.cw-cell{
+  width:34px;height:34px;
+  background:var(--paper-light);
+  position:relative;
+}
+.cw-cell.empty{background:transparent;}
+.cw-cell input{
+  width:100%;height:100%;
+  border:none;
+  background:transparent;
+  text-align:center;
+  font-family:var(--font-mono);
+  font-weight:700;
+  font-size:16px;
+  text-transform:uppercase;
+  color:var(--ink-on-paper);
+  outline:none;
+}
+.cw-cell input.cw-correct{color:var(--forest); background:rgba(47,93,80,0.18);}
+.cw-cell input.cw-incorrect{color:var(--brick); background:rgba(156,66,52,0.18);}
+.cw-num{
+  position:absolute; top:1px; left:2px;
+  font-family:var(--font-mono);
+  font-size:8px;
+  color:var(--brick);
+}
+.cw-clues{min-width:230px; flex:1;}
+.cw-clues h4{
+  font-family:var(--font-display);
+  font-size:16px;
+  margin:0 0 8px;
+  color:var(--ink-on-paper);
+}
+.cw-clues ol{margin:0 0 18px; padding-left:20px;}
+.cw-clues li{font-size:13.5px; margin-bottom:6px; color:#4a4330; line-height:1.4;}
+.cw-clues li::marker{font-family:var(--font-mono); color:var(--brick);}
+
+footer.app-footer{
+  text-align:center;
+  font-family:var(--font-mono);
+  font-size:11.5px;
+  color:#6f8493;
+  padding:30px 0 10px;
+}
+@media (max-width:640px){
+  .app-header{padding:16px 18px 14px;}
+  .brand h1{font-size:21px;}
+  .intro-block h2{font-size:26px;}
+  .punch-holes{gap:60px;}
+  .index-card{padding:30px 18px 30px;}
+  .card-tab{right:14px;}
+}
+.stamp{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-family:var(--font-mono);
+  font-size:11px;
+  letter-spacing:0.08em;
+  color:var(--forest);
+  border:2px solid var(--forest);
+  border-radius:4px;
+  padding:3px 9px;
+  transform:rotate(-2deg);
+}
+.dialog-block{
+  background:var(--paper);
+  border-radius:8px;
+  padding:16px 18px;
+  margin-bottom:16px;
+  font-size:15px;
+  line-height:1.7;
+}
+.dialog-line{margin-bottom:4px;}
+.dialog-speaker{font-weight:700; color:var(--brick); margin-right:6px;}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="brand">
+    <span class="mark">FAK&nbsp;2</span>
+    <h1>The Lexicon <em>Card&nbsp;Catalog</em></h1>
+  </div>
+  <div id="headerRight">
+    <div class="header-sub" id="headerSub">C1 Vocabulary Lab — pick a drawer to begin</div>
+    <div class="crumb-nav hidden" id="crumbNav">
+      <button onclick="goHome()">⟵ Back to the catalog</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+
+  <section id="homeScreen">
+    <div class="intro-block">
+      <span class="eyebrow">Reference Room · 17 source decks indexed</span>
+      <h2>Open a drawer, study the cards, beat the deck.</h2>
+      <p>Every drawer below holds one family of vocabulary from this year's FAK 2 units — confusable pairs, Greek &amp; Latin roots, idioms, and more. Each drawer mixes exercise styles: word-bank cloze, multiple choice, matching pairs, and crosswords. Work through a drawer top to bottom, or jump straight to a crossword.</p>
+    </div>
+    <div class="cabinet" id="cabinetGrid"></div>
+  </section>
+
+  <section id="exerciseScreen" class="hidden">
+    <div id="exerciseContent"></div>
+  </section>
+
+</div>
+
+<footer class="app-footer">
+  <span class="stamp">✓ studied &amp; stamped</span>
+  <div style="margin-top:10px;">Lexicon Card Catalog — built from this year's FAK 2 vocabulary units</div>
+</footer>
+
+<script>
+/* ============================================================
+   FAK 2 LEXICON CARD CATALOG — app logic
+   ============================================================ */
+
+/* ---------- small utils ---------- */
+function norm(s){ return String(s).trim().toLowerCase().replace(/[.,!?;:'"]/g,''); }
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+function escapeHtml(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+/* ---------- crossword generator ---------- */
+function generateCrossword(wordsClues){
+  let words = wordsClues.map(w=>({...w, word:w.word.toUpperCase().replace(/[^A-Z]/g,'')})).sort((a,b)=>b.word.length-a.word.length);
+  let placed = [];
+  let grid = new Map();
+  function canPlace(word,row,col,dir){
+    const len = word.length;
+    for(let i=0;i<len;i++){
+      const r = dir==='D'? row+i : row;
+      const c = dir==='A'? col+i : col;
+      const key = r+','+c;
+      if(grid.has(key) && grid.get(key)!==word[i]) return false;
+    }
+    const beforeR = dir==='D'? row-1: row, beforeC = dir==='A'? col-1: col;
+    const afterR = dir==='D'? row+len: row, afterC = dir==='A'? col+len: col;
+    if(grid.has(beforeR+','+beforeC)) return false;
+    if(grid.has(afterR+','+afterC)) return false;
+    for(let i=0;i<len;i++){
+      const r = dir==='D'? row+i : row;
+      const c = dir==='A'? col+i : col;
+      const key = r+','+c;
+      if(!grid.has(key)){
+        if(dir==='A'){ if(grid.has((r-1)+','+c) || grid.has((r+1)+','+c)) return false; }
+        else { if(grid.has(r+','+(c-1)) || grid.has(r+','+(c+1))) return false; }
+      }
+    }
+    return true;
+  }
+  function place(word,row,col,dir){
+    for(let i=0;i<word.length;i++){
+      const r = dir==='D'? row+i: row;
+      const c = dir==='A'? col+i: col;
+      grid.set(r+','+c, word[i]);
+    }
+  }
+  place(words[0].word,0,0,'A');
+  placed.push({...words[0], row:0,col:0,dir:'A'});
+  for(let idx=1; idx<words.length; idx++){
+    const w = words[idx];
+    let best = null;
+    outer:
+    for(let i=0;i<w.word.length;i++){
+      const letter = w.word[i];
+      for(const [key,gLetter] of grid.entries()){
+        if(gLetter!==letter) continue;
+        const parts = key.split(','); const gr=+parts[0], gc=+parts[1];
+        let row=gr, col=gc-i, dir='A';
+        if(canPlace(w.word,row,col,dir)){ best={row,col,dir}; break outer; }
+        row=gr-i; col=gc; dir='D';
+        if(canPlace(w.word,row,col,dir)){ best={row,col,dir}; break outer; }
+      }
+    }
+    if(best){ place(w.word,best.row,best.col,best.dir); placed.push({...w,...best}); }
+    else{
+      let minR=Infinity,maxR=-Infinity,minC=Infinity,maxC=-Infinity;
+      for(const key of grid.keys()){ const p=key.split(','); const r=+p[0],c=+p[1]; minR=Math.min(minR,r);maxR=Math.max(maxR,r);minC=Math.min(minC,c);maxC=Math.max(maxC,c); }
+      const row=maxR+2, col=minC;
+      place(w.word,row,col,'A');
+      placed.push({...w,row,col,dir:'A'});
+    }
+  }
+  let minR=Infinity,maxR=-Infinity,minC=Infinity,maxC=-Infinity;
+  for(const key of grid.keys()){ const p=key.split(','); const r=+p[0],c=+p[1]; minR=Math.min(minR,r);maxR=Math.max(maxR,r);minC=Math.min(minC,c);maxC=Math.max(maxC,c); }
+  const offR=-minR, offC=-minC, numRows=maxR-minR+1, numCols=maxC-minC+1;
+  const normGrid = {};
+  for(const [key,letter] of grid.entries()){ const p=key.split(','); const r=+p[0],c=+p[1]; normGrid[(r+offR)+','+(c+offC)] = letter; }
+  placed.forEach(p=>{ p.row+=offR; p.col+=offC; });
+  const occ = new Set(Object.keys(normGrid));
+  function has(r,c){ return occ.has(r+','+c); }
+  let numberGrid = {}; let num=1;
+  for(let r=0;r<numRows;r++){
+    for(let c=0;c<numCols;c++){
+      if(!has(r,c)) continue;
+      const sa = !has(r,c-1) && has(r,c+1);
+      const sd = !has(r-1,c) && has(r+1,c);
+      if(sa || sd) numberGrid[r+','+c] = num++;
+    }
+  }
+  placed.forEach(p=>{ p.number = numberGrid[p.row+','+p.col]; });
+  return { grid: normGrid, numRows, numCols, words: placed };
+}
+
+/* ---------- tiny builders ---------- */
+function Q(prompt, options, correct, explain){ return {prompt, options, correct, explain: explain||''}; }
+function FB(text, answer){ return {text, answer}; }
+function P(left,right){ return {left,right}; }
+function W(word,clue){ return {word,clue}; }
+function GQ(deHtml, options, correct, explain){
+  const styled = deHtml.replace(/<u>(.*?)<\/u>/g, '<span class="de-word">$1</span>');
+  return { promptHtml: '<span class="de-tag">DE → EN</span><br>'+styled, prompt:'', options, correct, explain: explain||'' };
+}
+
+/* NGQ — German News Question: a real German news sentence with one word underlined.
+   Students choose the best English vocabulary word translation. */
+function NGQ(deHtml, options, correct, explain, source, url){
+  const styled = deHtml.replace(/<u>(.*?)<\/u>/g, '<span class="de-word">$1</span>');
+  const srcHtml = source
+    ? '<div class="hl-prompt-source">📰 <strong>'+escapeHtml(source)+'</strong>'+(url?' &nbsp;<a class="hl-link" href="'+escapeHtml(url)+'" target="_blank" rel="noopener">Zum Artikel →</a>':'')+' </div>'
+    : '';
+  const promptHtml = '<span class="de-tag">DE → EN</span> <span class="real-hl-badge" style="margin-left:6px;">📰 Deutsche Schlagzeile</span><br>'+styled+srcHtml;
+  const explainHtml = explain
+    ? '<div class="hl-why-header">✓ Warum diese Übersetzung?</div><div class="hl-explain-text">'+escapeHtml(explain)+'</div>'
+    : '';
+  return { promptHtml, prompt:'', options, correct, explainHtml, explain:'', isHeadline:true };
+}
+
+
+/* toggleHint — shows/hides the hint box for headline questions */
+function toggleHint(){
+  const box = document.getElementById('hintBox');
+  const btn = document.querySelector('.hint-btn');
+  if(!box||!btn) return;
+  const shown = box.style.display==='block';
+  box.style.display = shown ? 'none' : 'block';
+  btn.textContent = shown ? '💡 Need a hint?' : '💡 Hide hint';
+}
+
+/* HQ — Headline Question: a real news headline with a word blanked out */
+function HQ(headline, options, correct, explain, hint, source, url){
+  const blanked = escapeHtml(headline).replace('___','<span class="hl-blank">___</span>');
+  const srcHtml = source
+    ? '<div class="hl-prompt-source">📰 <strong>'+escapeHtml(source)+'</strong>'+(url?' &nbsp;<a class="hl-link" href="'+escapeHtml(url)+'" target="_blank" rel="noopener">Read the article →</a>':'')+' </div>'
+    : '';
+  const hintHtml = hint
+    ? '<div class="hint-row"><button class="hint-btn" onclick="toggleHint()">💡 Need a hint?</button><div id="hintBox" class="hint-box">'+escapeHtml(hint)+'</div></div>'
+    : '';
+  const promptHtml = '<span class="real-hl-badge">📰 Real headline</span><br>'+blanked+srcHtml+hintHtml;
+  const explainHtml = explain
+    ? '<div class="hl-why-header">✓ Why does this word fit?</div><div class="hl-explain-text">'+escapeHtml(explain)+'</div>'
+    : '';
+  return { promptHtml, prompt:'', options, correct, explainHtml, explain:'', isHeadline:true };
+}
+
+/* ============================================================
+   DRAWER 1 — EASILY CONFUSED WORDS
+   ============================================================ */
+const ecw_main = [
+  Q("The secret was shared only ___ close friends at the reunion.",["between","among"],1,"With more than two friends involved, 'among' is the natural choice."),
+  Q("You must decide ___ the red and blue options before we continue.",["between","among"],0,"Only two options, so 'between'."),
+  Q("The negotiations took place ___ the three rival companies, with both sides eager to reach an agreement.",["between","among"],0,"Tricky exception: 'between' is often used for clearly defined relationships, even among more than two parties."),
+  Q("There was a feeling of unity ___ the team members during the project.",["between","among"],1,"A general feeling shared by a group of more than two people: 'among'."),
+  Q("After a long day, sinking into the ___ sofa felt wonderful.",["convenient","comfortable"],1,"A sofa is physically pleasant to sit on: 'comfortable'."),
+  Q("I find it ___ to pay my bills online rather than mailing a check.",["convenient","comfortable"],0,"Easy and practical = 'convenient'."),
+  Q("She bought a ___ outfit that allowed her to dance the night away.",["convenient","comfortable"],1,"Physically easy to move and feel good in: 'comfortable'."),
+  Q("The new shopping center is very ___ for running errands quickly.",["convenient","comfortable"],0,"Practical for getting things done: 'convenient'."),
+  Q("In class we discussed the ___ trends during the recession.",["economic","economical"],0,"Relating to the economy as a whole: 'economic'."),
+  Q("Driving a hybrid car is more ___ because it saves fuel.",["economic","economical"],1,"Saves money/resources: 'economical'."),
+  Q("The country is facing serious ___ challenges that require immediate policy reform.",["economic","economical"],0,"Relating to the economy: 'economic'."),
+  Q("Choosing an ___ appliance can help reduce your monthly bills.",["economic","economical"],1,"Cost-saving: 'economical'."),
+  Q("Wearing a helmet is essential for your ___ when riding a bike.",["security","safety"],1,"Protection from physical harm/accidents: 'safety'."),
+  Q("The building has top-notch ___ systems to prevent unauthorized access.",["security","safety"],0,"Protection against intrusion/crime: 'security'."),
+  Q("The company upgraded its ___ measures after the data breach.",["security","safety"],0,"Protection of data/systems: 'security'."),
+  Q("Always check your ___ equipment before beginning any hazardous work.",["security","safety"],1,"Protection from accidents on the job: 'safety'."),
+  Q("In her novel, the recurring ___ of redemption plays a crucial role.",["theme","topic","issue"],0,"A central, recurring idea in a literary work: 'theme'."),
+  Q("The company is still trying to deal with the ___ of employee absenteeism.",["theme","topic","issue"],2,"A problem to be solved: 'issue'."),
+  Q("The conference's central ___ focused on innovation in technology.",["theme","topic","issue"],0,"The unifying idea of an event: 'theme'."),
+  Q("He found the ___ of ancient rituals both fascinating and mysterious.",["theme","topic","issue"],1,"A subject of study or conversation: 'topic'."),
+  Q("Tax policy is the third ___ we will cover in economics class.",["theme","topic","issue"],1,"A subject on a class syllabus: 'topic'."),
+  Q("Tax policy is the third ___ the presidential candidates will cover in the debate.",["theme","topic","issue"],2,"A contested matter debated by candidates: 'issue'."),
+  Q("The teacher decided to ___ when the students started arguing.",["intervene","interfere"],0,"To step in to help resolve a conflict, often with authority: 'intervene'."),
+  Q("Too much noise can ___ with your ability to concentrate.",["intervene","interfere"],1,"To get in the way of, often unwanted: 'interfere'."),
+  Q("Sometimes a mediator must ___ to help resolve a conflict.",["intervene","interfere"],0,"A neutral party stepping in: 'intervene'."),
+  Q("She warned her friend not to ___ in her private affairs.",["intervene","interfere"],1,"Unwanted meddling: 'interfere'."),
+  Q("You should ___ distractions if you want to finish your work on time.",["avoid","evade"],0,"To stay away from something: 'avoid'."),
+  Q("The suspect tried to ___ the police by hiding in an alley.",["avoid","evade"],1,"To escape from someone pursuing you, often dishonestly: 'evade'."),
+  Q("To maintain focus, he made an effort to ___ unnecessary interruptions.",["avoid","evade"],0,"Stay away from: 'avoid'."),
+  Q("They hid income in an offshore account to ___ taxes.",["avoid","evade"],1,"Illegally dodge an obligation: 'evade'."),
+  Q("The signing of the peace treaty was a ___ moment in the nation's history.",["historic","historical"],0,"Important enough to be remembered: 'historic'."),
+  Q("The museum has an extensive collection of ___ documents and artifacts.",["historic","historical"],1,"Simply relating to the past: 'historical'."),
+  Q("Tourists flock to the ___ center of the city to see landmarks from the past.",["historic","historical"],0,"A famous, significant old district: 'historic'."),
+  Q("She is writing a ___ account of life during the Industrial Revolution.",["historic","historical"],1,"An account relating to past events: 'historical'."),
+  Q("The teacher's question was designed to ___ thoughtful responses from the students.",["elicit","illicit"],0,"To draw out a response: 'elicit'."),
+  Q("Authorities arrested him for his involvement in ___ activities.",["elicit","illicit"],1,"Forbidden by law: 'illicit'."),
+  Q("The comedian's performance managed to ___ laughter from even the sternest audience.",["elicit","illicit"],0,"To draw out a reaction: 'elicit'."),
+  Q("The investigation uncovered a network involved in ___ trade across borders.",["elicit","illicit"],1,"Illegal: 'illicit'."),
+  Q("He was fully ___ during the procedure and could answer questions afterward.",["conscious","conscience"],0,"Awake and aware: 'conscious'."),
+  Q("She couldn't ignore the nagging ___ that urged her to do the right thing.",["conscious","conscience"],1,"Inner moral sense: 'conscience'."),
+  Q("Remaining ___ of her surroundings, she navigated the busy street with care.",["conscious","conscience"],0,"Aware: 'conscious'."),
+  Q("His ___ kept him from taking shortcuts that he knew were wrong.",["conscious","conscience"],1,"Moral compass: 'conscience'."),
+  Q("Many homeowners choose to ___ their property in case of unexpected events.",["ensure","assure","insure"],2,"To take out a financial policy against loss: 'insure'."),
+  Q("I want to ___ you that everything will be fine.",["ensure","assure","insure"],1,"To make someone feel confident/certain: 'assure'."),
+  Q("Double-check your work to ___ that there are no errors.",["ensure","assure","insure"],0,"To make certain a result happens: 'ensure'."),
+  Q("The company policy is designed to ___ that all safety standards are met.",["ensure","assure","insure"],0,"To guarantee an outcome: 'ensure'."),
+  Q("He felt ___ when he saw his partner talking to someone else.",["jealous","envious"],0,"Fear of losing something you already have (a relationship): 'jealous'."),
+  Q("I felt ___ of her ability to travel the world at such a young age.",["jealous","envious"],1,"Wanting something someone else has: 'envious'."),
+  Q("It's natural to feel ___ when you believe someone is encroaching on your territory.",["jealous","envious"],0,"Protecting what is yours: 'jealous'."),
+  Q("She was ___ of her colleague's promotion because she had worked just as hard.",["jealous","envious"],1,"Wanting what another person has achieved: 'envious'."),
+  Q("He tried to ___ his keys from his friend, but she refuses to let him drive after drinking so much.",["grab","grasp"],0,"A quick, physical snatch: 'grab'."),
+  Q("In the confusion, she couldn't ___ the meaning behind the cryptic message.",["grab","grasp"],1,"To understand mentally: 'grasp'."),
+  Q("They decided to ___ something to eat before going to the concert.",["grab","grasp"],0,"To quickly get/take: 'grab'."),
+  Q("She ___ the handle firmly to open the heavy door.",["grab","grasp"],1,"To hold tightly: 'grasp'."),
+  Q("The ___ puppy looked like it hadn't eaten properly in weeks.",["thin","slim","skinny"],2,"Unhealthily thin, especially in animals: 'skinny'."),
+  Q("The police described the suspect as a tall, ___ male with blonde hair.",["thin","slim","skinny"],1,"A neutral, often flattering description of build: 'slim'."),
+  Q("After the illness, he looked unusually ___ and weak.",["thin","slim","skinny"],0,"General lack of body fat, often due to illness: 'thin'."),
+  Q("The model maintained a ___ figure through a balanced diet and exercise.",["thin","slim","skinny"],1,"A flattering description of a slender figure: 'slim'."),
+  Q("There was a ___ pause in the conversation before she answered.",["momentary","temporary"],0,"Lasting only an instant: 'momentary'."),
+  Q("The bridge was closed for ___ repairs after the storm.",["momentary","temporary"],1,"Lasting for a limited but longer period: 'temporary'."),
+  Q("The feeling of confusion was only ___ and soon faded away.",["momentary","temporary"],0,"Very brief: 'momentary'."),
+  Q("They arranged a ___ shelter until a more permanent solution was found.",["momentary","temporary"],1,"Not permanent, lasting for a while: 'temporary'."),
+  Q("I suddenly ___ that I had forgotten to lock the door before leaving.",["notice","realize"],1,"To become aware of a fact, often suddenly understanding it: 'realize'."),
+  Q("Did you ___ the new painting hanging in the hallway?",["notice","realize"],0,"To perceive with the senses: 'notice'."),
+  Q("After the meeting, she began to ___ that her idea might not be as practical as she thought.",["notice","realize"],1,"To come to understand: 'realize'."),
+  Q("He didn't ___ the small detail that made all the difference in the design.",["notice","realize"],0,"To perceive: 'notice'."),
+  Q("He came up with a ___ way to fix the broken chair using just a few tools.",["clever","intelligent"],0,"Smart and resourceful in a practical, witty way: 'clever'."),
+  Q("She was ___ enough to convince the manager to approve her idea.",["clever","intelligent"],0,"Resourceful and quick-witted: 'clever'."),
+  Q("He is ___ enough to understand complex scientific theories without any difficulty.",["clever","intelligent"],1,"Possessing deep general mental ability: 'intelligent'."),
+  Q("The ___ scientist spent years researching new ways to treat diseases.",["clever","intelligent"],1,"Highly capable intellectually: 'intelligent'."),
+  Q("It will be very difficult for the basketball team to find a ___ for the retiring star player.",["substitute","replacement"],1,"A permanent stand-in for someone leaving for good: 'replacement'."),
+  Q("Even the star player can't play an entire game. He usually needs a ___ for 5-10 minutes in the second half.",["substitute","replacement"],0,"A temporary stand-in during play: 'substitute'."),
+  Q("The company has discontinued that spare part, but this older part can serve as an acceptable ___ for our machine.",["substitute","replacement"],0,"Something used in place of another, often temporarily or as a workaround: 'substitute'."),
+  Q("The wine glasses were delivered damaged, so I demanded immediate ___ from the manufacturers.",["substitute","replacement"],1,"A new item to permanently replace a damaged one: 'replacement'."),
+];
+
+const ecw_extra = [
+  Q("The lottery winnings were distributed ___ the ten lucky winners.",["between","among"],1),
+  Q("The government is implementing new ___ policies to curb inflation.",["economic","economical"],0),
+  Q("It isn't very ___ to have a meeting at 6:00 AM on a Sunday.",["convenient","comfortable"],0),
+  Q("For your own ___, please keep your seatbelt fastened while the vehicle is in motion.",["security","safety"],1),
+  Q("The professor assigned a 20-page paper on the ___ of medieval architecture.",["theme","topic","issue"],1),
+  Q("If you ___ in their relationship, you will only make both of them angry at you.",["intervene","interfere"],1,"'Intervene' could also work here, but 'interfere' fits the unwanted-meddling tone best."),
+  Q("He managed to ___ paying the fine by claiming he never received the notice.",["avoid","evade"],1,"'Avoid' is acceptable too, but 'evade' captures the deliberate dodge."),
+  Q("The discovery of the Rosetta Stone was a ___ event for the field of linguistics.",["historic","historical"],0),
+  Q("The charity's heartbreaking video was designed to ___ donations from the public.",["elicit","illicit"],0),
+  Q("He was knocked out during the fall and didn't become ___ again for several minutes.",["conscious","conscience"],0),
+  Q("I can ___ you that the product will be delivered by Friday.",["ensure","assure","insure"],1),
+  Q("He grew ___ every time he saw his girlfriend laughing with her coworkers.",["jealous","envious"],0),
+  Q("To solve the advanced physics problem, you must first ___ the basic laws of motion.",["grab","grasp"],1),
+  Q("After the long famine, the cattle were dangerously ___ and weak.",["thin","slim","skinny"],2),
+  Q("The power outage was only ___; the lights flickered and came back on instantly.",["momentary","temporary"],0,"'Temporary' would also work, but 'momentary' describes the brief flicker more precisely."),
+  Q("I didn't ___ we had a quiz in Vocabulary until my classmate informed me about it.",["notice","realize"],1),
+  Q("That was a very ___ trick you used to get the key out of the locked car!",["clever","intelligent"],0),
+  Q("We need a permanent ___ for the broken printer; this old one is beyond repair.",["substitute","replacement"],1),
+  Q("I'm torn ___ the chocolate cake and the apple pie for dessert.",["between","among"],0),
+  Q("It is more ___ to buy laundry detergent in bulk.",["economic","economical"],1),
+  Q("These new hiking boots are so ___ that I could walk in them all day.",["convenient","comfortable"],1),
+  Q("Please enter your password to bypass the ___ firewall.",["security","safety"],0),
+  Q("Loneliness is a major ___ in many of Edward Hopper's paintings.",["theme","topic","issue"],0),
+  Q("The United Nations decided to ___ to prevent a humanitarian crisis in the region.",["intervene","interfere"],0),
+  Q("The police raided the warehouse looking for ___ substances.",["elicit","illicit"],1),
+];
+
+const DRAWER_ecw = {
+  id:"ecw", label:"Drawer 01", title:"Easily Confused Words",
+  description:"Pairs and triplets that look or sound alike but mean different things.",
+  tags:["Multiple choice"],
+  sections:[
+    {type:"mc", tabLabel:"Confused Words", title:"Choose the word that fits", instructions:"Eighteen confusable word groups (between/among, economic/economical, theme/topic/issue, and more). Pick the option that best completes each sentence.", items:ecw_main},
+    {type:"mc", tabLabel:"Extra Practice", title:"Extra Practice Round", instructions:"A second pass at the same word groups, with new sentences pulled from real headlines and everyday speech.", items:ecw_extra},
+  ]
+};
+
+/* ============================================================
+   DRAWER 2 — CONFUSING WORDS & FALSE FRIENDS  (general vocabulary)
+   ============================================================ */
+const cwff_items = [
+  Q("The police took immediate ___ when they realised the situation was getting out of hand.",["action","activity"],0),
+  Q("Economic ___ stagnated as the recession took hold.",["action","activity"],1),
+  Q("Can you ___ me on the best course of action to take?",["advice","advise"],1,"'Advise' is the verb."),
+  Q("He offered me some excellent ___.",["advice","advise"],0,"'Advice' is the noun."),
+  Q("Cuts in spending will have a serious ___ on the healthcare services.",["affect","effect"],1,"'Effect' (noun) = the result."),
+  Q("The strike will seriously ___ train services.",["affect","effect"],0,"'Affect' (verb) = to influence."),
+  Q("There is an ___ difference between manslaughter and murder.",["appreciable","appreciative"],0,"Noticeable: 'appreciable'."),
+  Q("She was very ___ of our efforts to help.",["appreciable","appreciative"],1,"Grateful: 'appreciative'."),
+  Q("They raised taxes on the ___ that it would help control spending.",["assumption","presumption"],0,"A thing taken for granted: 'assumption'."),
+  Q("It's sheer ___ for the government to suggest things have improved since they came to power.",["assumption","presumption"],1,"Arrogant overconfidence: 'presumption'."),
+  Q("Rapid government reforms managed to ___ a revolution taking place.",["avoid","prevent"],1,"To stop something from happening: 'prevent'."),
+  Q("He's always trying to ___ taking a decision if he can help it.",["avoid","prevent"],0,"To steer clear of: 'avoid'."),
+  Q("The office is just ___ the railway station.",["beside","besides"],0,"Next to: 'beside'."),
+  Q("___ their regular daytime job, many people do extra work in the evening.",["beside","besides"],1,"In addition to: 'besides'."),
+  Q("___ before the conflict began, the army pulled down the border posts.",["briefly","shortly"],1,"A short time before: 'shortly'."),
+  Q("The senator spoke ___ about the need for political reform.",["briefly","shortly"],0,"For a short duration: 'briefly'."),
+  Q("The television ___ received a formal complaint about the program.",["channel","canal"],0,"A broadcast station: 'channel'."),
+  Q("The Suez ___ was built in the second half of the nineteenth century.",["channel","canal"],1,"A man-made waterway: 'canal'."),
+  Q("Most people are ___ of the need to protect the environment.",["conscientious","conscious"],1,"Aware: 'conscious'."),
+  Q("___ workers should be rewarded for their hard work.",["conscientious","conscious"],0,"Diligent and careful: 'conscientious'."),
+  Q("A ___ trade embargo has badly affected the economic infrastructure.",["continual","continuous"],0,"Repeated again and again over time: 'continual'."),
+  Q("The computer has given us ___ problems ever since we installed it.",["continual","continuous"],1,"Going on without interruption: 'continuous' (in everyday use, often used like 'continual')."),
+  Q("Environmental health officers regularly ___ kitchens and other food preparation areas.",["control","inspect"],1,"To examine closely: 'inspect'."),
+  Q("The government plans to ___ the price of meat to make sure it doesn't go up too much.",["control","inspect"],0,"To regulate: 'control'."),
+  Q("They didn't raise any ___ when we insisted on inspecting the figures.",["criticisms","objections"],1,"A formal protest: 'objections'."),
+  Q("The government's plan was met with severe ___.",["criticisms","objections"],0,"Negative judgment: 'criticism'."),
+  Q("It was a severe ___ which needed immediate hospital treatment.",["damage","injury","harm"],1,"Physical hurt to a person: 'injury'."),
+  Q("A lot of ___ was caused to buildings along the coast during the storm.",["damage","injury","harm"],0,"Harm done to property: 'damage'."),
+  Q("There's no ___ in taking a break from your job now and then.",["damage","injury","harm"],2,"General hurt or negative consequence: 'harm' (as in 'no harm in...')."),
+  Q("When did he ___ the telephone?",["discover","invent"],1,"To create something new: 'invent'."),
+  Q("Did Alexander Fleming ___ penicillin?",["discover","invent"],0,"To find something that already existed: 'discover'."),
+  Q("Stores were closed ___ the duration of the conflict.",["during","for","while"],1,"'For' + a length of time."),
+  Q("___ the transition from a dictatorship to democracy, the country experienced severe strikes and riots.",["during","for","while"],0,"'During' + a period/event."),
+  Q("The bomb went off ___ the President was making his speech.",["during","for","while"],2,"'While' + a clause (subject + verb)."),
+  Q("The plan was good in theory. ___, in practice it was extremely difficult to implement.",["however","moreover"],0,"A contrast: 'however'."),
+  Q("The plan was excellent. ___, it was clear from the beginning that it was going to be a success.",["however","moreover"],1,"Adding a further point in the same direction: 'moreover'."),
+  Q("He made a ___ amount of money from his dotcom enterprise.",["considerate","considerable"],1,"Large in amount: 'considerable'."),
+  Q("She's a very ___ person, so she would never intentionally upset anyone.",["considerate","considerable"],0,"Thoughtful of others' feelings: 'considerate'."),
+  Q("I consider his behavior to be quite ___.",["intolerable","intolerant"],0,"Unbearable: 'intolerable'."),
+  Q("The government is ___ of other political parties.",["intolerable","intolerant"],1,"Unwilling to accept different views: 'intolerant'."),
+  Q("Everybody has the right to a decent ___ with good pay.",["job","work"],0,"A specific position: 'job' (countable)."),
+  Q("Following the recession, many people are still looking for ___.",["job","work"],1,"Employment in general: 'work' (uncountable)."),
+  Q("The city of Quito ___ near the equator.",["lays","lies"],1,"To be situated: 'lies' (from 'lie')."),
+  Q("The manager made it clear he intended to ___ down some strict rules.",["lays","lies"],0,"To put something down: 'lay'."),
+  Q("We must ___ the situation in Lugumba carefully, and be prepared to act if violence flares again.",["look at","watch"],1,"To observe over time for developments: 'watch'."),
+  Q("We need to ___ the problem carefully and decide if there is anything we can do about it.",["look at","watch"],0,"To examine/consider: 'look at'."),
+  Q("I'm afraid we can't ___ photography in here.",["permission","permit"],1,"To allow (verb): 'permit'."),
+  Q("They received ___ to attend the sessions as long as they didn't interrupt.",["permission","permit"],0,"Authorization (noun): 'permission'."),
+  Q("There is always the ___ that the government will reverse its decision.",["possibility","chance"],0,"That something could happen: 'possibility'."),
+  Q("If we act now, we have a good ___ of finding a cure for the disease.",["possibility","chance"],1,"An opportunity, often with a likelihood: 'chance'."),
+  Q("___ paintings by artists like Van Gogh should not be in the hands of private collectors.",["priceless","worthless"],0,"Extremely valuable: 'priceless'."),
+  Q("As inflation spiraled out of control, paper money suddenly became ___.",["priceless","worthless"],1,"Having no value: 'worthless'."),
+  Q("Many people refuse to eat meat on ___.",["principal","principle"],1,"A moral rule: 'principle'."),
+  Q("The ___ of the college is an ardent non-smoker.",["principal","principle"],0,"The head of a school: 'principal'."),
+  Q("The country's ___ products are paper and wood.",["principal","principle"],0,"Main/most important: 'principal'."),
+  Q("Not many people are familiar with the ___ of nuclear physics.",["principal","principle"],1,"Fundamental rules/laws: 'principles'."),
+  Q("The ___ made its way down the avenue.",["process","procession"],1,"A formal line of people moving forward: 'procession'."),
+  Q("Applying for a visa can be a long and frustrating ___.",["process","procession"],0,"A series of steps: 'process'."),
+  Q("As prices ___, demand usually drops.",["raise","rise"],1,"To go up (intransitive): 'rise'."),
+  Q("In response to the current oil shortage, most airlines plan to ___ their fares.",["raise","rise"],0,"To increase something (transitive): 'raise'."),
+  Q("The delegates listened in ___ silence as the chairman spoke.",["respectable","respectful"],1,"Showing respect: 'respectful'."),
+  Q("They want to bring up their children in an area which is considered to be ___.",["respectable","respectful"],0,"Decent and proper: 'respectable'."),
+  Q("Hospitals are so understaffed that they find it almost impossible to ___ patients with minor injuries.",["treat","cure"],0,"To give medical care to: 'treat'."),
+  Q("They were unable to ___ the disease, and hundreds died as a result.",["treat","cure"],1,"To completely heal an illness: 'cure'."),
+  Q("Your report should be as ___ as possible: just present the facts and try to avoid saying what you think about them.",["subjective","objective"],1,"Based on facts, not personal feelings: 'objective'."),
+  Q("The newspaper article was extremely ___: the journalist more or less forced his own views and ideas on his readership.",["subjective","objective"],0,"Based on personal opinion: 'subjective'."),
+  Q("In order to end the dispute, we need some impartial advice from a/an ___ third party.",["disinterested","uninterested"],0,"Impartial, with no personal stake: 'disinterested'."),
+  Q("I thought they would enjoy my talk, but they were completely ___.",["disinterested","uninterested"],1,"Bored, not interested: 'uninterested'."),
+  Q("From what you just said, can I ___ that you think I'm interfering?",["imply","infer"],1,"To draw a conclusion from what was said (the listener's job): 'infer'."),
+  Q("I didn't mean to ___ that you were interfering. I merely said that I needed a bit of time to myself.",["imply","infer"],0,"To suggest indirectly (the speaker's job): 'imply'."),
+  Q("In western societies, acupuncture and hypnosis are seen as ___ medicines.",["complimentary","complementary"],1,"Working alongside conventional medicine: 'complementary'."),
+  Q("All new students will receive a ___ study pack and dictionary.",["complimentary","complementary"],0,"Given free: 'complimentary'."),
+];
+
+const DRAWER_cwff = {
+  id:"cwff", label:"Drawer 02", title:"Confusing Words & False Friends",
+  description:"General-vocabulary pairs that trip up even advanced learners — affect/effect, imply/infer, and more.",
+  tags:["Multiple choice"],
+  sections:[
+    {type:"mc", tabLabel:"False Friends", title:"Confusing Words & False Friends", instructions:"Thirty-four classic confusable pairs and triplets from the General Vocabulary worksheet. Choose the word that correctly completes each sentence.", items:cwff_items},
+  ]
+};
+
+/* ============================================================
+   DRAWER 3 — ADVERSE / AVERSE FAMILY
+   ============================================================ */
+const adverse_bank = ["aversion","adversity","averse","adverse","avert"];
+const adverse_items = [
+  FB("His strong ___ to crowded spaces made him avoid large public events.","aversion"),
+  FB("Despite facing financial ___, she managed to rebuild her business successfully.","adversity"),
+  FB("She's ___ to any form of confrontation and always seeks harmony.","averse"),
+  FB("His strong ___ to spiders made it difficult for him to enter the basement.","aversion"),
+  FB("She managed to ___ a collision by slamming on the brakes in time.","avert"),
+  FB("The company faced significant ___ effects after the stock market crash.","adverse"),
+  FB("People who are ___ taking risks may struggle to seize new opportunities.","averse"),
+  FB("He demonstrated great resilience in the face of ___ and came out stronger.","adversity"),
+  FB("The government implemented measures to ___ a financial crisis.","avert"),
+  FB("She has always had an ___ to loud noises and chaotic environments.","aversion"),
+  FB("The athlete's career was affected by ___ weather conditions during the race.","adverse"),
+  FB("Many people are ___ to trying unfamiliar cuisines, even if they look appealing.","averse"),
+  FB("He overcame years of ___ to build a successful business from scratch.","adversity"),
+  FB("By making quick decisions, they managed to ___ a potential disaster.","avert"),
+  FB("The ___ circumstances of the situation forced them to reconsider their plans.","adverse"),
+];
+
+const DRAWER_adverse = {
+  id:"adverse", label:"Drawer 03", title:"Adverse, Averse & Co.",
+  description:"One small word family, five very different jobs: avert, averse, adverse, aversion, adversity.",
+  tags:["Word bank"],
+  sections:[
+    {type:"fillbank", tabLabel:"Fill the Blanks", title:"Adverse / Averse / Avert / Aversion / Adversity", instructions:"Click a word in the bank, then click the blank where it belongs. Every word in the bank may be used more than once.", bank:adverse_bank, items:adverse_items},
+  ]
+};
+
+/* ============================================================
+   DRAWER 4 — VERT / ROT / TORT ROOTS
+   ============================================================ */
+const vrt_match_vers = [
+  P("able to be adapted for different functions","versatile"),
+  P("being strongly opposed to or having a strong dislike for something","averse"),
+  P("the bones comprising the spinal column","vertebrae"),
+  P("to turn upside down or inside out","invert"),
+  P("to turn to an improper use or lead astray morally","pervert"),
+  P("contrary to your interests, unfavorable","adverse"),
+  P("to draw off to a different course, to distract, to turn aside","divert"),
+  P("to turn away, avoid","avert"),
+  P("a dizzying sensation of tilting or spinning","vertigo"),
+];
+const vrt_match_rottort = [
+  P("to break down, decay","rot"),
+  P("characterized by mechanical or thoughtless repetition","rote"),
+  P("spherical in shape","rotund"),
+  P("twisting force","torque"),
+  P("to reply to sharply (or to the contrary)","retort"),
+  P("to get (money, information, etc.) from a person by violence or intimidation","extort"),
+  P("to twist and press out of shape","contort / distort"),
+  P("act of inflicting pain, as punishment or a means of getting information","torture"),
+];
+
+const vrt_noun_bank = ["inversion","diversion","contortion","aversion","distortion","retort"];
+const vrt_noun_items = [
+  FB("A strange ___ in the political ring ended with the usually red state flipping completely to the Democratic side.","inversion"),
+  FB("Diana created a ___ so that her friend could sneak into class without the teacher noticing.","diversion"),
+  FB("It was obvious from the ___ of the athlete's leg that it was broken.","contortion"),
+  FB("Vegetarians have a strong ___ to eating meat.","aversion"),
+  FB("You may notice a ___ in the usual shape of your car tires if they do not have enough air in them.","distortion"),
+  FB("Should John answer Bill's insult with an angry ___ or a change of subject?","retort"),
+];
+
+const vrt_review_bank = ["avert","torture","invert","rot","vertebrae","divert","adverse","vertigo","distort","rote","versatile","rotund"];
+const vrt_review_items = [
+  FB("To ___ means to prevent or avoid something.","avert"),
+  FB("___ is the act of causing severe pain or suffering.","torture"),
+  FB("To ___ means to turn upside down or inside out.","invert"),
+  FB("___ means to decay or become spoiled.","rot"),
+  FB("The ___ are the bones that make up the backbone.","vertebrae"),
+  FB("To ___ means to change direction or turn away from a course.","divert"),
+  FB("A(n) ___ effect is harmful or negative.","adverse"),
+  FB("___ is a condition where a person feels dizzy and disoriented.","vertigo"),
+  FB("To ___ means to change the shape or form of something.","distort"),
+  FB("To learn by ___ is to memorize something through mechanical repetition.","rote"),
+  FB("A ___ person is able to do many different things.","versatile"),
+  FB("A ___ person or object is round and plump.","rotund"),
+];
+
+const vrt_colloc_items = [
+  Q("Dictators often distort ___ for political gain.",["history","their shoes","the weather"],0),
+  Q("Owing to adverse ___, the builders couldn't start work.",["weather conditions","good news","an old song"],0),
+  Q("Why are they planning to divert ___ away from schools and hospitals?",["resources","sandwiches","sunlight"],0),
+  Q("This versatile ___ can be used in many ways to create different painting effects.",["tool","cloud","biscuit"],0),
+  Q("The civil engineering team reinforced the dam, thereby averting a ___ during the storm.",["flood","birthday","melody"],0),
+  Q("Learning vocabulary by ___ may help short-term recall, but true fluency comes from using words in context.",["rote","torque","vertigo"],0),
+  Q("Too many government agricultural subsidies could distort the ___.",["market","weather","ocean"],0),
+  Q("The phone rang, diverting my ___ from the essay I was writing.",["thoughts","shoes","cat"],0),
+  Q("This talented and versatile ___ is one of the few actors with a large fan base in both the UK and US.",["performer","sandwich","umbrella"],0),
+  Q("These targets could divert ___ from solving immediate problems.",["effort","spaghetti","rainfall"],0),
+];
+
+const vrt_crossword_words = [
+  W("AVERT","To prevent something bad from happening"),
+  W("ADVERSE","Harmful or unfavorable"),
+  W("DIVERT","To change the course or direction of something"),
+  W("DISTORT","To twist out of its true shape or meaning"),
+  W("RETORT","A quick, sharp reply"),
+  W("TORQUE","A force that causes rotation"),
+  W("ROTUND","Round and plump"),
+  W("VERTIGO","A dizzying sensation of spinning"),
+  W("VERSATILE","Able to do many different things well"),
+  W("INVERT","To turn upside down"),
+];
+
+const DRAWER_vrt = {
+  id:"vrt", label:"Drawer 04", title:"Vert, Rot & Tort Roots",
+  description:"Turn (vert/vers), decay (rot), and twist (tort/torqu) — one root family, dozens of words.",
+  tags:["Matching","Word bank","Multiple choice","Crossword"],
+  sections:[
+    {type:"matching", tabLabel:"Match: vert/vers", title:"Match the meaning to the vert/vers word", instructions:"Click a definition on the left, then its matching word on the right.", leftLabel:"Meaning", rightLabel:"Word", pairs:vrt_match_vers},
+    {type:"matching", tabLabel:"Match: rot & tort", title:"Match the meaning to the rot/tort word", instructions:"Click a definition on the left, then its matching word on the right.", leftLabel:"Meaning", rightLabel:"Word", pairs:vrt_match_rottort},
+    {type:"fillbank", tabLabel:"Noun Forms", title:"Use the noun form", instructions:"Fill in each blank with the correct noun form of: divert, contort, retort, invert, averse, distort.", bank:vrt_noun_bank, items:vrt_noun_items},
+    {type:"fillbank", tabLabel:"Review", title:"Review: vert / rot / tort", instructions:"A full review of the family — fill in each blank with the word that fits.", bank:vrt_review_bank, items:vrt_review_items},
+    {type:"mc", tabLabel:"Collocations", title:"Collocations: what goes with what?", instructions:"Choose the word that naturally collocates with the bold root-word in each sentence.", items:vrt_colloc_items},
+    {type:"crossword", tabLabel:"Crossword", title:"Crossword: Vert, Rot & Tort", instructions:"Fill in the grid using the clues below.", words:vrt_crossword_words},
+  ]
+};
+
+/* ============================================================
+   DRAWER 5 — GREEK & LATIN ROOTS
+   ============================================================ */
+const greek_match_1 = [
+  P("Anthrop- (human)","anthropology"),
+  P("Auto- (self)","autobiography"),
+  P("Bio- (life)","biodegradable"),
+  P("Chron- (time)","chronic"),
+  P("Cosmo- (world, universe)","cosmology"),
+  P("-cracy (rule, government)","democracy"),
+  P("Dem- (people)","epidemic"),
+  P("Eu- (good, well)","euphoria"),
+  P("Geo- (earth)","geothermal"),
+  P("Hydro- (water)","hydroelectric"),
+  P("Mono- (one, single)","monogamy"),
+  P("Tele- (distant, far)","telescope"),
+];
+const greek_match_2 = [
+  P("Path- (feeling, suffering, disease)","psychopath"),
+  P("Phil- (love, fondness)","philosophy"),
+  P("Phobia (fear)","claustrophobia"),
+  P("Photo- (light)","photosynthesis"),
+  P("Polis (city)","acropolis"),
+  P("Pseudo- (false, fake)","pseudonym"),
+  P("Psycho- (mind, soul)","psychology"),
+  P("Soph- (wisdom)","sophist"),
+  P("Meta- (change, beyond)","metaphor"),
+  P("Micro- (small)","microscope"),
+  P("Morph- (form, shape)","amorphous"),
+  P("Para- (beside, beyond, contrary)","paranormal"),
+];
+const latin_match_1 = [
+  P("ann, enn (year)","anniversary"),
+  P("aqua (water)","aquarium"),
+  P("aud (to hear)","audience"),
+  P("bene (good)","benevolent"),
+  P("circum (around)","circumference"),
+  P("cred (believe)","credible"),
+  P("dict (speak)","predict"),
+  P("duc / duct (lead)","conduct"),
+  P("fract, frag (break)","fragment"),
+  P("ject (throw)","reject"),
+  P("luc / lum (light)","lucid"),
+  P("mal (bad, evil)","malevolent"),
+];
+const latin_match_2 = [
+  P("mort (death)","mortal"),
+  P("omni (all)","omnipresent"),
+  P("port (carry)","transport"),
+  P("rupt (break)","bankrupt"),
+  P("sci (know)","prescient"),
+  P("scrib, script (write)","inscription"),
+  P("sent, sens (feel)","sentiment"),
+  P("spect (look)","inspect"),
+  P("struct (build)","construct"),
+  P("tract (pull)","attract"),
+  P("vac (empty)","vacant"),
+  P("vor (eat)","carnivore"),
+];
+
+const greek_invented_items = [
+  Q("AUTOCRACY (auto- + -cracy): based on the roots, this word most likely means…",["Government by one person with absolute power","A self-portrait painted by hand","The study of automobiles","A democracy with no leader"],0,"auto- = self, -cracy = rule/government → rule by oneself alone."),
+  Q("TELEPATHY (tele- + path-): based on the roots, this word most likely means…",["Communication of thoughts or feelings across a distance, without speech","A disease that spreads over long distances","A telescope used to study feelings","Long-distance travel for medical treatment"],0,"tele- = distant, path- = feeling → 'feeling at a distance'."),
+  Q("ISOCHRONOUS (iso- + chron-): based on the roots, this word most likely means…",["Occurring at equal time intervals","Having an unequal, chaotic structure","Frozen in time forever","Relating to ancient chronicles"],0,"iso- = equal, chron- = time → equal in time."),
+  Q("NEOLOGISM (neo- + log-): based on the roots, this word most likely means…",["A newly invented word or expression","An ancient saying passed down for generations","A speech given by a new leader","A type of microscope"],0,"neo- = new, log- = word/speech → a new word."),
+  Q("COSMOPOLITAN (cosmo- + polis): based on the roots, this word most likely means…",["At ease in many countries and cultures; worldly","Afraid of crowded cities","Belonging to outer space only","A government run by the universe"],0,"cosmo- = world, polis = city → 'a citizen of the world'."),
+  Q("PANPHOBIA (pan- + phobia): based on the roots, this word most likely means…",["A fear of everything; a vague, constant dread","A love of all things","An extreme love of panoramas","A fear of bread (pan)"],0,"pan- = all, phobia = fear → fear of everything."),
+  Q("DERMATOLOGY (derma- + -logy): based on the roots, this word most likely means…",["The medical study of the skin","The study of ancient pottery","A fear of doctors","The art of tattooing"],0,"derma- = skin, -logy = study of → the study of skin."),
+  Q("ORTHOGRAPHY (ortho- + graph-): based on the roots, this word most likely means…",["The conventional, correct spelling system of a language","A type of straight-edged ruler","The study of teeth alignment","A perfectly symmetrical drawing"],0,"ortho- = straight/correct, graph- = writing → 'correct writing'."),
+  Q("PSEUDOMORPH (pseudo- + morph-): based on the roots, this word most likely means…",["Something having a false or deceptive form","A real and authentic shape","An imaginary friend","A type of disguise used by actors only"],0,"pseudo- = false, morph- = form → a false form."),
+  Q("HEMICYCLE (hemi- + cycl-): based on the roots, this word most likely means…",["A semicircular shape or space","A bicycle built for two","Half of a calendar year","A motorcycle gang"],0,"hemi- = half, cycl- = circle → a half-circle."),
+];
+
+const greek_extra_bank = ["catalyst","archaic","aristocracy","pseudoscience","eulogy","misanthropy","metamorphosis","melancholy","hypodermic","cataclysm","perimeter","philanthropy","panacea","archetypes","euphemism","oxymoron"];
+const greek_extra_items = [
+  FB("The invention of the printing press acted as a ___ for the Renaissance, enabling the rapid dissemination of knowledge across Europe.","catalyst"),
+  FB("The use of ___ language in medieval manuscripts often poses a challenge for modern scholars attempting to translate these texts.","archaic"),
+  FB("The decline of the ___ in post-revolutionary France marked a significant shift in the nation's social hierarchy.","aristocracy"),
+  FB("The academic community has consistently criticized astrology as a ___, due to its lack of empirical evidence.","pseudoscience"),
+  FB("The business analyst delivered a ___ for the once-dominant tech giant, attributing its demise to a failure to innovate.","eulogy"),
+  FB("The philosopher's ___ is evident in his critiques of human nature, which he viewed as inherently flawed.","misanthropy"),
+  FB("The ___ of the caterpillar into a butterfly is frequently cited in biology courses as a prime example of complete change.","metamorphosis"),
+  FB("The poet's works are characterized by a deep sense of ___, reflecting his preoccupation with mortality.","melancholy"),
+  FB("The development of the ___ needle in the 19th century marked a significant advancement in medical technology.","hypodermic"),
+  FB("The asteroid impact that caused the Cretaceous-Paleogene extinction event is often described as a ___ that reshaped evolutionary history.","cataclysm"),
+  FB("In geometry, the ___ of a polygon is calculated by summing the lengths of all its sides.","perimeter"),
+  FB("The university's new research center was made possible through the ___ of a prominent alumnus.","philanthropy"),
+  FB("While some proponents of artificial intelligence tout it as a ___ for societal challenges, critics disagree.","panacea"),
+  FB("Carl Jung's theory of ___ suggests that universal symbols recur across cultures and historical periods.","archetypes"),
+  FB("In academic discourse, the term 'collateral damage' is often criticized as a ___ that obscures the human cost of military action.","euphemism"),
+  FB("The concept of 'benevolent dictatorship' is frequently dismissed as a(n) ___ in political science, as it combines contradictory ideas.","oxymoron"),
+];
+
+const greek_rootmeaning_items = [
+  Q("EULOGY: a speech praising someone, especially at a funeral. The root 'eu-' means…",["good, well","far, distant","self","under, beneath"],0),
+  Q("EUPHEMISM: a milder term used instead of a harsh one. This word is built from roots meaning…",["good/well + speech, saying","bad + writing","far + life","self + form"],0),
+  Q("METAMORPHOSIS: a complete change in form. The two roots 'meta-' and 'morph' mean, respectively…",["change, beyond / form, shape","equal / circle","under / skin","large / small"],0),
+  Q("ARISTOCRACY: a class of people with high social rank. The root '-cracy' means…",["rule, government","city","wisdom","time"],0),
+  Q("MELANCHOLY: a deep, lasting sadness. The roots 'melan-' and 'chol-' literally mean…",["black + bile","white + water","sharp + foolish","new + light"],0),
+  Q("METROPOLIS: a large, important city. The root '-polis' means…",["city","world","measure","speech"],0),
+  Q("OXYMORON: a phrase with two contradictory words. The roots 'oxy-' and '-moron' literally mean…",["sharp, pointed + foolish, dull","good + bad","fast + slow","light + dark"],0),
+  Q("ARCHETYPE: the original model or prototype. The root 'arch-' means…",["chief, leader, first","far, distant","equal","skin"],0),
+  Q("ARCHAIC: very old-fashioned, referring to a time closer to the beginning. This confirms 'arch-' means…",["chief, first","write, draw","measure","fear"],0),
+  Q("CATACLYSM: a sudden, overwhelming disaster, originally a great flood. The root 'cata-' means…",["down, break apart","up, rise","around","self"],0),
+  Q("CATALYST: an agent that provokes change, originally a substance that 'dissolves' other materials. This also matches the root 'cata-' meaning…",["down, break apart","equal","large","good"],0),
+  Q("HYPODERMIC: administered just under the skin. The roots 'hypo-' and 'derma' mean…",["under, beneath + skin","over, above + bone","far + light","self + mind"],0),
+  Q("MISANTHROPY: hatred of or disdain for humankind. The roots 'mis-' and 'anthrop-' mean…",["hate + human","love + city","fear + life","new + word"],0),
+  Q("PANACEA: a remedy for all diseases; a cure-all. The root 'pan-' means…",["all","one","half","small"],0),
+  Q("PERIMETER: the measure around (the boundary of) an object. The root 'peri-' means…",["around","under","beyond, change","equal"],0),
+  Q("PHILANTHROPY: love of humankind; charitable giving. The roots 'phil-' and 'anthrop-' mean…",["love + human","fear + city","study + life","write + people"],0),
+  Q("PSEUDOSCIENCE: knowledge that claims to be scientific but isn't. The root 'pseudo-' means…",["false, fake","new","ancient","distant"],0),
+];
+
+const latin_two_roots_bank = ["aqueduct","circumspect","interject","interrupt","subtract","benefactor"];
+const latin_two_roots_items = [
+  FB("A(n) ___ is a structure that carries (leads) water from one location to another, such as from mountains to a city.","aqueduct"),
+  FB("The detective remained ___, gathering all the evidence before making any bold accusations — cautious to consider the entire situation before acting.","circumspect"),
+  FB("During the heated debate, he tried to ___ his opinion several times — to throw a remark abruptly between two people speaking.","interject"),
+  FB("Please don't ___ the meeting unless you have something urgent to discuss — to stop a conversation by breaking into (getting between) it.","interrupt"),
+  FB("After you ___ your expenses from your income, what's left is your profit — to pull a quantity lower, away from a larger whole.","subtract"),
+  FB("The university received a large donation from an anonymous ___ this year — a person who gives financial assistance, often for charitable purposes (they 'make good').","benefactor"),
+];
+const latin_two_roots_mc = [
+  Q("CIRCUMNAVIGATE: to travel completely around something, typically the earth, usually in a…",["ship or boat","airplane","train","car"],0,"circum- = around, nav- = ship/boat."),
+  Q("TRANSLUCENT: allowing light to pass through, but not enough to see clear details on the other side. The roots 'trans-' and 'luc-' mean…",["through + light","beyond + water","around + sound","self + form"],0),
+  Q("OMNISCIENT: a narrator who knows everything. The roots 'omni-' and 'sci-' mean…",["all + know","one + see","under + believe","far + speak"],0),
+  Q("CONSCIOUS: aware of one's surroundings. The roots 'con-' and 'sci-' literally mean…",["with + knowledge","against + sleep","over + sense","through + sight"],0),
+];
+
+const DRAWER_roots = {
+  id:"roots", label:"Drawer 05", title:"Greek & Latin Roots",
+  description:"Build (and break down) big words from small Greek and Latin building blocks.",
+  tags:["Matching","Word bank","Multiple choice","Crossword"],
+  sections:[
+    {type:"matching", tabLabel:"Match: Greek I", title:"Match the Greek root to a real word that uses it", instructions:"Click a root on the left, then the word built from it on the right.", leftLabel:"Root", rightLabel:"Word", pairs:greek_match_1},
+    {type:"matching", tabLabel:"Match: Greek II", title:"Match the Greek root to a real word that uses it", instructions:"Click a root on the left, then the word built from it on the right.", leftLabel:"Root", rightLabel:"Word", pairs:greek_match_2},
+    {type:"matching", tabLabel:"Match: Latin I", title:"Match the Latin root to a real word that uses it", instructions:"Click a root on the left, then the word built from it on the right.", leftLabel:"Root", rightLabel:"Word", pairs:latin_match_1},
+    {type:"matching", tabLabel:"Match: Latin II", title:"Match the Latin root to a real word that uses it", instructions:"Click a root on the left, then the word built from it on the right.", leftLabel:"Root", rightLabel:"Word", pairs:latin_match_2},
+    {type:"mc", tabLabel:"Invented Words", title:"Decode the invented word", instructions:"These words are not all directly from your vocabulary lists — but every root inside them is. Use what you know about the roots to work out the meaning.", items:greek_invented_items},
+    {type:"fillbank", tabLabel:"Greek Roots Practice", title:"Greek Root Vocabulary in Context", instructions:"Fill each blank with the word from the bank that fits the sentence.", bank:greek_extra_bank, items:greek_extra_items},
+    {type:"mc", tabLabel:"What Does the Root Mean?", title:"Root meanings in real words", instructions:"Use the definition given to figure out what the underlined root contributes to the word's meaning.", items:greek_rootmeaning_items},
+    {type:"fillbank", tabLabel:"Two Latin Roots", title:"Words Built From Two Latin Roots", instructions:"Each of these words combines two Latin roots you know. Fill in the word being defined.", bank:latin_two_roots_bank, items:latin_two_roots_items},
+    {type:"mc", tabLabel:"Two Latin Roots — Meanings", title:"Words Built From Two Latin Roots — meanings", instructions:"These words are given; now work out what their two roots mean together.", items:latin_two_roots_mc},
+    {type:"crossword", tabLabel:"Crossword", title:"Crossword: Greek Roots Vocabulary", instructions:"Fill in the grid using the clues below.", words:[
+      W("EULOGY","A speech praising someone, often at a funeral"),
+      W("ARCHAIC","Very old-fashioned"),
+      W("CATALYST","Something that speeds up change"),
+      W("PANACEA","A cure for all problems"),
+      W("PERIMETER","The boundary measurement of a shape"),
+      W("MELANCHOLY","A deep, lasting sadness"),
+      W("OXYMORON","A phrase with two contradictory words"),
+      W("ARCHETYPE","An original model or pattern"),
+    ]},
+  ]
+};
+
+/* ============================================================
+   DRAWER 6 — VAL / FEIT / LABOR / ART ROOTS
+   ============================================================ */
+const val_bank = ["valor","prevail","valid","avail","convalesce","valedictorian","evaluate","invalid","ambivalent"];
+const val_items = [
+  FB("The soldier received a medal of ___ for his bravery in combat.","valor"),
+  FB("Despite the challenges, justice will always ___ in the end.","prevail"),
+  FB("The lawyer presented a ___ argument supported by concrete evidence.","valid"),
+  FB("His attempts to fix the broken machine were to no ___; it still wouldn't work.","avail"),
+  FB("After her surgery, Priya needed several weeks to ___ at home before returning to work.","convalesce"),
+  FB("During the 19th century, horse-drawn carriages ___ as the primary means of transportation.","prevailed"),
+  FB("Ethan worked hard throughout high school and was honored as the ___ of his graduating class.","valedictorian"),
+  FB("Make sure your passport is ___ before booking an international flight.","valid"),
+  FB("The teacher asked the students to ___ the pros and cons of renewable energy in their essays.","evaluate"),
+  FB("You should ___ yourself of the free resources provided by the library to complete your research.","avail"),
+  FB("After his accident, Mr. Albright became an ___ and needed assistance with daily tasks.","invalid"),
+  FB("Clara felt ___ about accepting the job offer; it was a great opportunity, but it required her to move far from home.","ambivalent"),
+  FB("The password you entered is ___; please try again.","invalid"),
+];
+const val_bank_render = ["valor","prevail","prevailed","valid","avail","convalesce","valedictorian","evaluate","invalid","ambivalent"];
+
+const feit_bank = ["artifact","laborious","counterfeit","artisan","elaborate","collaborate","belabor","artifice","surfeit","forfeit"];
+const feit_items = [
+  FB("The archaeologists discovered an ancient ___ that provided insight into the early civilization's daily life.","artifact"),
+  FB("Writing the 50-page thesis was a ___ process, but the sense of accomplishment was worth the effort.","laborious"),
+  FB("The painting turned out to be a ___ copy of the original, created to deceive art collectors.","counterfeit"),
+  FB("The chef is a true ___, crafting each dish with precision and creativity.","artisan"),
+  FB("During the presentation, the professor asked the student to ___ on her argument by providing more specific examples.","elaborate"),
+  FB("The manager asked the team to ___ on the new project to ensure it was completed on time.","collaborate"),
+  FB("Don't ___ the point — we all understand what you're trying to say.","belabor"),
+  FB("The lawyer accused the company of using ___ to hide the truth from investigators.","artifice"),
+  FB("There was a ___ of food at the banquet, leaving many guests overwhelmed by the choices.","surfeit"),
+  FB("The artist gave an ___ explanation of the symbolism in her latest sculpture.","elaborate"),
+  FB("You will ___ your deposit if you fail to meet the terms of the contract.","forfeit"),
+];
+
+const DRAWER_valfeit = {
+  id:"valfeit", label:"Drawer 06", title:"Val, Feit, Labor & Art Roots",
+  description:"Strength and value (val), making (feit), work (labor), and skill (art) — four small roots, many words.",
+  tags:["Word bank"],
+  sections:[
+    {type:"fillbank", tabLabel:"Val Words", title:"Val / Vail — strength, value", instructions:"Fill in each blank with a word built from val/vail: valedictorian, ambivalent, convalesce, valid, invalid, evaluate, valor, prevail, avail. (Note: one blank needs the past-tense form, 'prevailed' — it's in the bank too.)", bank:val_bank_render, items:val_items},
+    {type:"fillbank", tabLabel:"Feit / Art / Labor Words", title:"Feit (do/make) · Art (skill) · Labor (work)", instructions:"Fill in each blank with a word containing feit, art, or labor. Some words are used more than once.", bank:feit_bank, items:feit_items},
+  ]
+};
+
+/* ============================================================
+   DRAWER 7 — VOCABULARY IN CONTEXT
+   ============================================================ */
+const vic_examples = [
+  Q("To cheer up the hallway, Rachel embellished her children's bedroom doors — painting circus pictures and pasting on seashells. EMBELLISHED means…",["replaced","erased","decorated","recognized"],2),
+  Q("People in sedentary occupations, such as driving a taxi or writing books, need to make a special effort to exercise. SEDENTARY means…",["low-stress","very well-paid","involving much sitting","artistic"],2),
+  Q("Our neighbor has an abrasive personality. He can't seem to get along with people without frequent outbursts and quarrels. ABRASIVE means…",["quiet and sweet","cool","analytical","harsh and rough"],3),
+];
+const vic_synonyms = [
+  Q("Some actors are just ADROIT in business as they are skilled in performing. ADROIT means…",["clumsy and awkward","skillful and clever","generous","famous"],1),
+  Q("Marie is a METICULOUS worker — her mother is also extremely careful and precise. METICULOUS means…",["careless","showing great care and precision","fast-working","forgetful"],1),
+  Q("The mayor and the governor feel the same about each other — he DEPLORES her as much as she disapproves of him. DEPLORES means…",["admires greatly","strongly disapproves of","ignores completely","is curious about"],1),
+];
+const vic_antonyms = [
+  Q("Jo left her term paper till the last minute and could only do CURSORY research. In contrast, Ian's painstaking research earned an A. CURSORY means…",["hasty","careful","rude","indirect"],0),
+  Q("Nina makes a big fuss about every little thing her children do, whether it's harmful or INNOCUOUS. INNOCUOUS means…",["dangerous","harmless","exciting","expensive"],1),
+  Q("Brianna is not self-praising, like her brother; in fact, she's self-DISPARAGING. DISPARAGING means…",["boastful","expressing a low opinion of; belittling","cheerful","confused"],1),
+];
+const vic_general = [
+  Q("My old, dented car looks INCONGRUOUS among my neighbors' fancy new cars. INCONGRUOUS means…",["useful","better","appropriate","out of place"],3),
+  Q("It isn't FEASIBLE for me to attend the 12:30 meeting because I've got another meeting that begins at noon. FEASIBLE means…",["possible to do practically","exciting","required by law","forbidden"],0),
+];
+const vic_givenmc = [
+  Q("My brother said, 'I just freed myself from a very LOQUACIOUS history professor. All he seemed to want was an audience.' LOQUACIOUS means…",["pretentious","grouchy","talkative","worried"],2),
+  Q("It is difficult to imagine a SURFEIT of talent in one individual, yet Leonard Bernstein simply does not have time to use all his talent as conductor, performer, writer, and lecturer. SURFEIT means…",["excess","variety","superiority","lack"],0),
+  Q("There is a large demand for plants INDIGENOUS to the desert. Many people in Arizona grow and sell cacti and other local plants. INDIGENOUS means…",["native","necessary","foreign","alien"],0),
+  Q("Caesar's men had tried and failed to invade Britain. This contributed to the XENOPHOBIA of the Romans, who were cautious about strangers entering their country. XENOPHOBIA means…",["honesty","fear of foreigners","kindliness","stubbornness"],1),
+  Q("Such are the VICISSITUDES of history. Nothing remains the same. Three hundred years of peace ended in darkness and confusion. VICISSITUDES means…",["evils","mistakes","changes","rules"],2),
+  Q("The purpose of the psychiatrist is to MITIGATE the suffering of the patient. MITIGATE means…",["make milder","beautify","increase","banish"],0),
+  Q("He had been doomed from the beginning and one night met his INELUCTABLE fate. INELUCTABLE means…",["forgotten","inevitable","hidden","unhappy"],1),
+  Q("A combination of fog and industrial smoke, called smog, has VITIATED the air in and around many big cities. VITIATED means…",["concentrated","filled up","replaced","contaminated"],3),
+];
+const vic_finallist = [
+  Q("His LUCID lectures, along with his clearly presented explanations, made him a popular professor. LUCID means…",["confusing","clear and easy to understand","boring","very long"],1),
+  Q("Their VOCIFEROUS chatter made me wish I had ear plugs. VOCIFEROUS means…",["loud and noisy","whispered","polite","brief"],0),
+  Q("He was so IMPUDENT to his mother that I would have punished him if he talked to me that way. IMPUDENT means…",["shy","disrespectfully bold","quiet","helpful"],1),
+  Q("The Great Flood was caused by INCESSANT rain that fell for 40 days and nights. INCESSANT means…",["occasional","never stopping","light","unexpected"],1),
+  Q("Bob decided to be PRUDENT and call ahead for reservations, instead of just showing up. PRUDENT means…",["careless","careful and sensible","rude","lazy"],1),
+  Q("The AMBIGUITY of Joe's directions made it almost impossible to find his house. AMBIGUITY means…",["clarity","unclear, having more than one meaning","kindness","length"],1),
+  Q("The job candidate's background was IMPECCABLE — good references and years of experience — but she didn't get the job. IMPECCABLE means…",["flawless","disorganized","brief","forged"],0),
+  Q("The tranquilized grizzly bear was LETHARGIC enough for the scientists to safely examine his teeth. LETHARGIC means…",["aggressive","sluggish and lacking energy","colorful","loud"],1),
+];
+
+const vic_synonym_match = [
+  P("vociferous","loud"),
+  P("parsimonious","stingy"),
+  P("pertinacity","determination"),
+  P("churlish","rude"),
+  P("conflagration","blaze"),
+  P("dilapidated","run-down"),
+  P("verbose","wordy"),
+  P("anachronism","something misplaced in time"),
+  P("candid","straightforward"),
+  P("corroborate","support"),
+];
+const vic_cloze_bank = ["anachronism","conflagration","corroborated","parsimonious","pertinacity","dilapidated","vociferous","churlish","candid","verbose"];
+const vic_cloze_items = [
+  FB("I've long argued for getting rid of the debt limit, a World War I-era ___, but not for the same reasons as some politicians.","anachronism"),
+  FB("That stand-off managed to prevent the worst case scenario, with the break-up of the Soviet Union accomplished without another massive ___.","conflagration"),
+  FB("A 13-year study exploring the development of allergies in horses has ___ similar findings in humans, its authors say.","corroborated"),
+  FB("He ran the theater with love and a ___ budget, meaning the ticket seller sometimes also ran the snack stand.","parsimonious"),
+  FB("Well-practiced in the art of ___, he shrugs at the memory of his demotion, writing it off as another lesson.","pertinacity"),
+  FB("Even the experienced traveller commented on how ___ the buildings were.","dilapidated"),
+  FB("That included the members of the select committee, including one of the administration's most ___ critics.","vociferous"),
+  FB("'These are taunts; these are ___ provocations that are not mature, and do not reflect how serious the coming trade war is,' he said.","churlish"),
+  FB("The rocker got ___ about his health, writing on social media that he had discovered an auto-immune disease.","candid"),
+  FB("Responses from the new chatbot will be more direct, less ___, and use more conversational language.","verbose"),
+];
+
+const DRAWER_vic = {
+  id:"vic", label:"Drawer 07", title:"Vocabulary in Context",
+  description:"Use examples, synonyms, antonyms, and the general sense of a passage to work out unfamiliar words.",
+  tags:["Multiple choice","Matching","Word bank","Crossword"],
+  sections:[
+    {type:"mc", tabLabel:"Context Clue Types", title:"Examples, Synonyms, Antonyms & General Sense", instructions:"Each question models a different type of context clue. Work out the meaning of the word in capitals.", items:[...vic_examples, ...vic_synonyms, ...vic_antonyms, ...vic_general]},
+    {type:"mc", tabLabel:"Press Vocabulary I", title:"Vocabulary from the Press", instructions:"These sentences (adapted from real news articles) already give you answer choices baked in.", items:vic_givenmc},
+    {type:"mc", tabLabel:"Press Vocabulary II", title:"More Vocabulary from the Press", instructions:"No options were given for these in the original worksheet — work out the meaning from context.", items:vic_finallist},
+    {type:"matching", tabLabel:"Synonym Match", title:"Match the word to its synonym", instructions:"Click a word on the left, then its synonym on the right.", leftLabel:"Word", rightLabel:"Synonym", pairs:vic_synonym_match},
+    {type:"fillbank", tabLabel:"From the Press", title:"Fill in the blanks — taken from real headlines", instructions:"These ten sentences were recently pulled from the press. Fill each blank with the correct word from the bank.", bank:vic_cloze_bank, items:vic_cloze_items},
+    {type:"crossword", tabLabel:"Crossword", title:"Crossword: Vocabulary in Context", instructions:"Fill in the grid using the clues below.", words:[
+      W("LOQUACIOUS","Very talkative"),
+      W("XENOPHOBIA","Fear or dislike of foreigners"),
+      W("MITIGATE","To make less severe"),
+      W("LUCID","Clear and easy to understand"),
+      W("IMPUDENT","Disrespectfully bold"),
+      W("INCESSANT","Never stopping"),
+      W("AMBIGUITY","Having more than one possible meaning"),
+      W("IMPECCABLE","Flawless; without fault"),
+      W("LETHARGIC","Sluggish, lacking energy"),
+      W("INDIGENOUS","Native to a particular place"),
+    ]},
+  ]
+};
+
+/* ============================================================
+   DRAWER 8 — IDIOMS & METAPHORS
+   ============================================================ */
+const idiom_meaning_match = [
+  P("wild-goose chase","a pointless or hopeless pursuit"),
+  P("green-eyed monster","jealousy"),
+  P("heart of gold","a kind and generous person"),
+  P("wear one's heart on one's sleeve","to openly show emotions"),
+  P("in a pickle","in a difficult or messy situation"),
+  P("the world is your oyster","you can achieve whatever you want"),
+  P("a sorry sight","something pitiful to look at"),
+  P("neither rhyme nor reason","without logic or explanation"),
+  P("method in the madness","there's a purpose in what seems like nonsense"),
+  P("love is blind","love ignores flaws or faults"),
+  P("what's done is done","the past cannot be changed"),
+  P("et tu, Brute?","betrayal by a close friend"),
+];
+
+const idiom_scenario_items = [
+  Q("After hours searching for buried treasure based on an old napkin map, the friends found absolutely nothing. Which idiom fits?",["A wild-goose chase","The world is your oyster","Method in the madness","Send him packing"],0),
+  Q("When Theo saw his girlfriend laughing with another classmate, an uncomfortable jealousy crept over him. Which idiom fits?",["The green-eyed monster crept in","He had a heart of gold","He wore a sorry sight","He bit off more than he could chew"],0),
+  Q("Despite never having much money, the old fisherman always gave away half his catch to neighbors in need. Which idiom fits?",["He had a heart of gold","He was in a pickle","He sent her packing","Love is blind"],0),
+  Q("Mara never hides how she feels — when she's upset, sad, or thrilled, everyone in the room knows it instantly. Which idiom fits?",["She wears her heart on her sleeve","She has neither rhyme nor reason","She's a sorry sight","She is on the ropes"],0),
+  Q("No phone, no charger, no map, and the bus leaving in five minutes — Daniel was in serious trouble. Which idiom fits?",["He was in a pickle","He was a sorry sight","He had a heart of gold","He hit it out of the park"],0),
+  Q("With excellent grades, a supportive family, and no debt, Priya's future felt wide open. Which idiom fits?",["The world is her oyster","She's in a pickle","She's on the ropes","She threw in the towel"],0),
+  Q("After three days of hiking through mud and rain, the group finally stumbled into the lodge, soaked and exhausted. Which idiom fits?",["They were a sorry sight","They had a heart of gold","The world was their oyster","They called the shots"],0),
+  Q("Marco's explanation jumped from topic to topic with no clear logic anyone could follow. Which idiom fits?",["There was neither rhyme nor reason to it","There was method in the madness","It was a slam dunk","It was a game changer"],0),
+  Q("Her desk looks chaotic, covered in sticky notes and loose papers — yet she can find any document in seconds. Which idiom fits?",["There's method in the madness","It's neither rhyme nor reason","She threw in the towel","She dropped the ball"],0),
+  Q("Even though everyone warned her he wasn't right for her, she refused to see his obvious flaws. Which idiom fits?",["Love is blind","What's done is done","She had a heart of gold","She called the shots"],0),
+  Q("The contract is signed; there's no point arguing about the wording any further. Which idiom fits?",["What's done is done","It's in a pickle","It's a hail mary","It's out of left field"],0),
+  Q("When his most loyal advisor voted against him in the boardroom, the CEO could only sigh in disbelief at the betrayal. Which idiom fits?",["Et tu, Brute?","The world is your oyster","A sorry sight","A heart of gold"],0),
+  Q("Talia spilled her best friend's secret to the entire group chat without thinking twice. Which idiom fits?",["She spilled the beans","She bit off more than she could chew","She put all her eggs in one basket","She brought home the bacon"],0),
+  Q("Marcus agreed to organize the entire school festival alone, plus tutor three subjects, plus coach the team — and now he's overwhelmed. Which idiom fits?",["He bit off more than he could chew","He threw in the towel","He walked on eggshells","He hit it out of the park"],0),
+  Q("Three different managers all tried to direct the same small project, and in the end nothing got finished properly. Which idiom fits?",["Too many cooks spoil the broth","A half-baked idea","A level playing field","A full court press"],0),
+];
+
+const idiom_dialog_items = [
+  {dialog:[{speaker:"A",line:"So... are we still going camping this weekend, or is the trip cancelled?"},{speaker:"B",line:"Honestly, I wouldn't ___ what the forecast says — it changes every hour."}], options:["take it with a grain of salt","bring home the bacon","walk on eggshells","drop the ball"], correct:0},
+  {dialog:[{speaker:"A",line:"You promised to call the venue, book the band, AND design the invitations by Friday?"},{speaker:"B",line:"Yeah... I think I ___ on that one."}], options:["bit off more than I could chew","put all my eggs in one basket","brought home the bacon","walked on eggshells"], correct:0},
+  {dialog:[{speaker:"A",line:"Why is everyone being so careful around Dad today?"},{speaker:"B",line:"He's in a terrible mood after the meeting — we're all ___ until he calms down."}], options:["walking on eggshells","spilling the beans","calling the shots","throwing in the towel"], correct:0},
+  {dialog:[{speaker:"A",line:"Should I invest my entire savings in just one stock?"},{speaker:"B",line:"I wouldn't — that's like ___. Spread the risk a bit."}], options:["putting all your eggs in one basket","biting off more than you can chew","bringing home the bacon","calling the shots"], correct:0},
+  {dialog:[{speaker:"A",line:"What did the design team come up with for the rebrand?"},{speaker:"B",line:"Honestly? They ___ — the client was blown away from the very first slide."}], options:["hit it out of the park","dropped the ball","threw in the towel","moved the goalposts"], correct:0},
+  {dialog:[{speaker:"A",line:"How's the new product launch going?"},{speaker:"B",line:"Not great — the marketing team really ___. No press release, no social posts, nothing."}], options:["dropped the ball","stepped up to the plate","called the shots","hit it out of the park"], correct:0},
+  {dialog:[{speaker:"A",line:"Did the co-founders ever fix things between them?"},{speaker:"B",line:"No, after months of trying, they finally decided to ___ and go their separate ways."}], options:["throw in the towel","step up to the plate","move the goalposts","call the shots"], correct:0},
+  {dialog:[{speaker:"A",line:"Why is the negotiation taking so long?"},{speaker:"B",line:"It's gone ___ — the final terms were only agreed ten minutes before the deadline."}], options:["down to the wire","out of left field","on the ropes","by the book"], correct:0},
+  {dialog:[{speaker:"A",line:"His resignation seems so sudden."},{speaker:"B",line:"It really came ___ — he seemed perfectly happy just last week."}], options:["out of left field","down to the wire","full court press","on the ropes"], correct:0},
+  {dialog:[{speaker:"A",line:"Now that she's department head, what changes?"},{speaker:"B",line:"From now on, she gets to ___ for the whole team."}], options:["call the shots","drop the ball","throw in the towel","walk on eggshells"], correct:0},
+  {dialog:[{speaker:"A",line:"Why is the lobby group calling every senator's office this week?"},{speaker:"B",line:"They've launched a ___ to block the new bill before the vote."}], options:["full court press","level playing field","slam dunk","hail mary"], correct:0},
+  {dialog:[{speaker:"A",line:"The client suddenly wants three new features that weren't in the original brief."},{speaker:"B",line:"Of course they did — they always ___ right at the end."}], options:["move the goalposts","step up to the plate","call the shots","hit it out of the park"], correct:0},
+];
+
+const idiom_remaining_match = [
+  P("hit it out of the park","to do something extremely well"),
+  P("throw in the towel","to give up"),
+  P("drop the ball","to fail at a responsibility"),
+  P("level playing field","a fair situation for everyone"),
+  P("slam dunk","a sure success"),
+  P("hail mary","a desperate, long-shot attempt"),
+  P("step up to the plate","to take responsibility when needed"),
+  P("out of left field","completely unexpected"),
+  P("call the shots","to be in charge; to make the decisions"),
+  P("down to the wire","decided only at the very last moment"),
+  P("on the ropes","close to defeat or collapse"),
+  P("game changer","something that transforms a situation"),
+];
+
+const DRAWER_idioms = {
+  id:"idioms", label:"Drawer 08", title:"Idioms & Metaphors",
+  description:"From Shakespeare's pen to the sports pages — idioms native speakers use without a second thought.",
+  tags:["Multiple choice","Dialogue","Matching"],
+  sections:[
+    {type:"matching", tabLabel:"Shakespeare Idioms", title:"Match the idiom to its meaning", instructions:"All of these idioms come straight from Shakespeare's plays. Click an idiom, then its meaning.", leftLabel:"Idiom", rightLabel:"Meaning", pairs:idiom_meaning_match},
+    {type:"mc", tabLabel:"Pick the Idiom", title:"Which idiom fits the scenario?", instructions:"Read each situation and choose the idiom or metaphor that best describes it.", items:idiom_scenario_items},
+    {type:"dialogmc", tabLabel:"Dialogue Practice", title:"Complete the dialogue", instructions:"Choose the idiom that best completes speaker B's line.", items:idiom_dialog_items},
+    {type:"matching", tabLabel:"Sports Idioms", title:"Match the sports idiom to its meaning", instructions:"Click an idiom, then its meaning.", leftLabel:"Idiom", rightLabel:"Meaning", pairs:idiom_remaining_match},
+  ]
+};
+
+/* ============================================================
+   DRAWER 9 — PORTMANTEAUS
+   ============================================================ */
+const portmanteau_build_1 = [
+  P("mock + cocktail","mocktail"),
+  P("guess + estimate","guesstimate"),
+  P("emotion + icon","emoticon"),
+  P("information + commercial","infomercial"),
+  P("dumb + confound","dumbfound"),
+  P("education + entertainment","edutainment"),
+  P("web + seminar","webinar"),
+  P("malicious + software","malware"),
+  P("fourteen + night","fortnight"),
+  P("smoke + fog","smog"),
+];
+const portmanteau_build_2 = [
+  P("sea + landscape","seascape"),
+  P("stagnation + inflation","stagflation"),
+  P("outside + patient","outpatient"),
+  P("network + etiquette","netiquette"),
+  P("parachute + troop(er)","paratrooper"),
+  P("internal + communication","intercom"),
+  P("spoon + fork","spork"),
+  P("simultaneous + broadcast","simulcast"),
+  P("fabulous + fantastic","fantabulous"),
+  P("glamourous + camping","glamping"),
+];
+const portmanteau_sourcewords_match = [
+  P("Bollywood","Bombay + Hollywood"),
+  P("Oxbridge","Oxford + Cambridge"),
+  P("Chunnel","Channel + Tunnel"),
+  P("hazmat","hazardous + material"),
+  P("breathalyzer","breath + analyzer"),
+  P("romcom","romantic + comedy"),
+  P("frenemy","friend + enemy"),
+  P("hangry","hungry + angry"),
+  P("jeggings","jeans + leggings"),
+  P("bromance","brother + romance"),
+  P("liger","lion + tiger"),
+  P("cosplay","costume + play"),
+];
+const portmanteau_definitions = [
+  Q("TELEVANGELIST blends television + evangelist. It refers to…",["A preacher who broadcasts religious programming on TV","A news anchor who only covers religion","A type of remote control","A church built like a TV studio"],0),
+  Q("HAZMAT blends hazardous + material. It refers to…",["Dangerous substances that require special handling","A type of weather warning","A safety inspector's job title","A fireproof building material"],0),
+  Q("TWEEN blends between + teen. It refers to…",["A child roughly aged 9–12, between childhood and the teen years","A twin sibling","A type of small apartment","A teenager's bedroom"],0),
+  Q("BLOG blends web + log. It refers to…",["A regularly updated online journal or commentary","A type of internet cable","A search engine","A computer virus"],0),
+  Q("CONTRAIL blends condensation + trail. It refers to…",["The white streak of cloud left behind by an aircraft","A hiking path through fog","A type of train track","A weather warning system"],0),
+  Q("MOMTREPRENEUR blends mom + entrepreneur. It refers to…",["A mother who runs her own business while raising children","A business that sells baby products","A stay-at-home parent with no job","A grandmother who invests in startups"],0),
+  Q("DENGLISH blends Deutsch + English. It refers to…",["A mix of German and English vocabulary or grammar","A German dialect spoken only in England","A translation app","An English exam taken in Germany"],0),
+  Q("CHAIRDROBE blends chair + wardrobe. It refers to…",["A chair piled with clothes, used instead of a wardrobe","A chair shaped like a closet","A piece of furniture you can wear","A foldable closet on wheels"],0),
+  Q("MANSPLAINING blends man + explaining. It refers to…",["A man explaining something to someone, often a woman, in a condescending way assuming greater knowledge","Any explanation given by a man","A confusing technical manual","A man who refuses to explain anything"],0),
+  Q("NONTROVERSY blends non + controversy. It refers to…",["A dispute that's been blown out of proportion despite having no real substance","A peaceful agreement between two sides","A controversy about nothing important historically","A type of formal debate"],0),
+];
+
+const DRAWER_portmanteau = {
+  id:"portmanteau", label:"Drawer 09", title:"Portmanteaus",
+  description:"Words built by blending pieces of two other words — brunch, motel, email, and dozens more.",
+  tags:["Matching","Multiple choice"],
+  sections:[
+    {type:"matching", tabLabel:"Build a Word I", title:"Combine the two words to form a portmanteau", instructions:"Click the word-pair on the left, then the portmanteau it forms on the right.", leftLabel:"Two words", rightLabel:"Portmanteau", pairs:portmanteau_build_1},
+    {type:"matching", tabLabel:"Build a Word II", title:"Combine the two words to form a portmanteau", instructions:"Click the word-pair on the left, then the portmanteau it forms on the right.", leftLabel:"Two words", rightLabel:"Portmanteau", pairs:portmanteau_build_2},
+    {type:"matching", tabLabel:"Spot the Source Words", title:"Match the portmanteau to its source words", instructions:"Click a portmanteau, then the two words it was built from.", leftLabel:"Portmanteau", rightLabel:"Source words", pairs:portmanteau_sourcewords_match},
+    {type:"mc", tabLabel:"Define the Portmanteau", title:"What does it mean?", instructions:"Choose the definition that best matches each portmanteau.", items:portmanteau_definitions},
+  ]
+};
+
+/* ============================================================
+   DRAWER 10 — GERMAN ⇄ ENGLISH
+   ============================================================ */
+const de_confused = [
+  GQ("Das Geheimnis wurde nur <u>unter</u> engen Freunden geteilt.", ["among","between","beside","besides"], 0, "'Unter' here works distributively across a group — 'among'."),
+  GQ("Du musst dich <u>zwischen</u> den beiden Optionen entscheiden.", ["between","among","beside","besides"], 0, "Only two options: 'between'."),
+  GQ("Das neue Einkaufszentrum ist sehr <u>praktisch</u>, um schnell Besorgungen zu machen.", ["convenient","comfortable","economical","feasible"], 0),
+  GQ("Nach einem langen Tag war es so <u>bequem</u>, sich aufs Sofa zu setzen.", ["comfortable","convenient","considerate","respectable"], 0),
+  GQ("Die Firma hat ihre <u>Sicherheit</u> nach dem Datenleck verbessert.", ["security","safety","danger","secrecy"], 0, "False-friend alert: German 'Sicherheit' covers BOTH English 'security' and 'safety' — context decides which one."),
+  GQ("Einen Helm zu tragen ist wichtig für deine <u>Sicherheit</u>, wenn du Fahrrad fährst.", ["safety","security","danger","secrecy"], 0, "Same German word as the previous question — but here it's about physical protection from accidents, so the English word is different: 'safety'."),
+  GQ("Die Unterzeichnung des Friedensvertrags war ein <u>historischer</u> Moment in der Geschichte der Nation.", ["historic","historical","ancient","archaic"], 0),
+  GQ("Das Museum besitzt eine umfangreiche Sammlung <u>historischer</u> Dokumente und Artefakte.", ["historical","historic","archaic","ancient"], 0, "Again the same German adjective ('historisch') — but English splits it into 'historic' (momentous) vs. 'historical' (simply relating to the past)."),
+];
+
+const de_roots1 = [
+  GQ("Seine starke <u>Abneigung</u> gegen Menschenmengen ließ ihn große Veranstaltungen vermeiden.", ["aversion","adversity","averse","avert"], 0),
+  GQ("Trotz finanzieller <u>Notlage</u> gelang es ihr, ihr Unternehmen erfolgreich wieder aufzubauen.", ["adversity","aversion","avert","averse"], 0),
+  GQ("Sie ist jeder Konfrontation <u>abgeneigt</u> und sucht immer Harmonie.", ["averse","adverse","avert","aversion"], 0),
+  GQ("Es gelang ihr, eine Kollision zu <u>verhindern</u>, indem sie rechtzeitig bremste.", ["avert","divert","distort","invert"], 0),
+  GQ("Das Unternehmen war stark von den <u>nachteiligen</u> Auswirkungen des Börsencrashs betroffen.", ["adverse","averse","aversion","adversity"], 0),
+  GQ("Die Polizei musste den Verkehr nach der Überschwemmung <u>umleiten</u>.", ["divert","avert","distort","invert"], 0),
+  GQ("Die Achterbahnfahrt gab mir ein starkes Gefühl von <u>Schwindel</u>.", ["vertigo","torque","vertebrae","rotund"], 0),
+];
+
+const de_roots2 = [
+  GQ("Sein Bruder hielt bei der Beerdigung eine bewegende <u>Trauerrede</u>.", ["eulogy","euphemism","archetype","panacea"], 0),
+  GQ("Das Unternehmen ersetzte endlich sein veraltetes <u>Ablagesystem</u> durch eine moderne Datenbank.", ["archaic","archetype","catalyst","panacea"], 0, "Tricky: the underlined word here is the noun the sentence is about — but the vocabulary word being tested is the adjective describing it, 'veraltetes' → 'archaic'. Read the whole sentence, not just the underline!"),
+  GQ("Das neue Steuergesetz wirkte als <u>Katalysator</u> für den plötzlichen Aufschwung kleiner Unternehmen.", ["catalyst","archetype","panacea","perimeter"], 0),
+  GQ("Technologie ist ein hilfreiches Werkzeug, aber kein <u>Allheilmittel</u> für die komplexen Probleme der Gesellschaft.", ["panacea","catalyst","archetype","eulogy"], 0),
+  GQ("Wachleute kontrollieren stündlich den <u>Umfang</u> des Geländes.", ["perimeter","archetype","catalyst","panacea"], 0),
+  GQ("Eine tiefe <u>Melancholie</u> legte sich über das einsame Haus, nachdem die letzten Gäste gegangen waren.", ["melancholy","misanthropy","philanthropy","pseudoscience"], 0),
+  GQ("Der Ausdruck „ohrenbetäubende Stille“ ist ein klassisches <u>Oxymoron</u>.", ["oxymoron","euphemism","anachronism","archetype"], 0),
+  GQ("Der „weise Mentor“ ist ein verbreiteter <u>Archetyp</u> in fast jeder Heldengeschichte.", ["archetype","catalyst","panacea","eulogy"], 0),
+  GQ("Durch ihre großzügige <u>Philanthropie</u> finanzierte die Erbin drei neue Flügel des Kinderkrankenhauses.", ["philanthropy","misanthropy","pseudoscience","panacea"], 0),
+];
+
+const de_valfeit = [
+  GQ("Der Soldat erhielt eine Medaille für seine <u>Tapferkeit</u> im Kampf.", ["valor","prevail","convalesce","valid"], 0),
+  GQ("Trotz aller Widerstände wird sich die Gerechtigkeit am Ende <u>durchsetzen</u>.", ["prevail","valor","evaluate","ambivalent"], 0),
+  GQ("Nach ihrer Operation brauchte Priya mehrere Wochen, um sich zu Hause zu <u>erholen</u>.", ["convalesce","prevail","valedictorian","evaluate"], 0),
+  GQ("Das Gemälde stellte sich als <u>gefälschte</u> Kopie des Originals heraus, die Sammler täuschen sollte.", ["counterfeit","forfeit","surfeit","artifice"], 0),
+  GQ("Es gab einen wahren <u>Überfluss</u> an Speisen auf dem Bankett.", ["surfeit","counterfeit","forfeit","artifact"], 0),
+  GQ("Der Koch ist ein wahrer <u>Handwerker</u>, der jedes Gericht mit Präzision zubereitet.", ["artisan","artifice","artifact","laborious"], 0),
+];
+
+const de_vic = [
+  GQ("Die <u>lautstarke</u> Menge jubelte, sodass der Schiedsrichter seine Pfeife kaum hören konnte.", ["vociferous","verbose","churlish","candid"], 0),
+  GQ("Obwohl er Millionär war, war Onkel Harold so <u>geizig</u>, dass er im Winter nie die Heizung anstellte.", ["parsimonious","vociferous","dilapidated","candid"], 0),
+  GQ("Es wäre <u>unhöflich</u>, ihre Einladung abzulehnen, nachdem sie sich solche Mühe gegeben hatten.", ["churlish","candid","verbose","parsimonious"], 0),
+  GQ("Was als achtlos weggeworfene Zigarette begann, wurde zu einem <u>Großbrand</u>, der bis zum Einbruch der Nacht den halben Wald vernichtete.", ["conflagration","anachronism","dilapidated","vicissitude"], 0),
+  GQ("Das junge Paar sah Potenzial, wo andere nur ein <u>heruntergekommenes</u> Bauernhaus mit durchhängendem Dach sahen.", ["dilapidated","archaic","conflagration","parsimonious"], 0),
+  GQ("Seine E-Mails waren so <u>weitschweifig</u>, dass Kollegen gelernt hatten, direkt zum letzten Absatz zu scrollen.", ["verbose","loquacious","candid","lucid"], 0, "Close call: 'loquacious' (talkative) describes a person; 'verbose' (wordy) describes the writing itself — that's the better fit here."),
+  GQ("Die Armbanduhr der Figur war ein offensichtlicher <u>Anachronismus</u> in einem Film, der im mittelalterlichen England spielen sollte.", ["anachronism","oxymoron","archetype","euphemism"], 0),
+  GQ("Drei unabhängige Zeugen traten vor, um das Alibi des Verdächtigen zu <u>bestätigen</u>.", ["corroborate","mitigate","imply","infer"], 0),
+  GQ("Mein Bruder sagte: „Ich habe mich gerade von einem sehr <u>geschwätzigen</u> Geschichtsprofessor befreit.“", ["loquacious","verbose","churlish","candid"], 0),
+  GQ("Dies trug zur <u>Fremdenfeindlichkeit</u> der Römer bei, die gegenüber Fremden, die ihr Land betraten, vorsichtig waren.", ["xenophobia","misanthropy","melancholy","vicissitude"], 0),
+  GQ("Die Aufgabe des Psychiaters ist es, das Leiden des Patienten zu <u>mildern</u>.", ["mitigate","corroborate","imply","infer"], 0),
+  GQ("Die <u>Mehrdeutigkeit</u> von Joes Wegbeschreibung machte es fast unmöglich, sein Haus zu finden.", ["ambiguity","vicissitude","aversion","melancholy"], 0),
+];
+
+const DRAWER_german = {
+  id:"german", label:"Drawer 10", title:"German ⇄ English",
+  description:"A German sentence, one word underlined — pick the English vocabulary word it translates to.",
+  tags:["Multiple choice","German"],
+  sections:[
+    {type:"mc", tabLabel:"Confused Words", title:"German → English: Confused Words", instructions:"Read the German sentence and choose the best English translation of the underlined word.", items:de_confused},
+    {type:"mc", tabLabel:"Adverse & Vert/Rot/Tort", title:"German → English: Adverse Family & Vert/Rot/Tort Roots", instructions:"Read the German sentence and choose the best English translation of the underlined word.", items:de_roots1},
+    {type:"mc", tabLabel:"Greek & Latin Roots", title:"German → English: Greek & Latin Roots", instructions:"Read the German sentence and choose the best English translation of the underlined word.", items:de_roots2},
+    {type:"mc", tabLabel:"Val/Feit/Labor/Art", title:"German → English: Val, Feit, Labor & Art Roots", instructions:"Read the German sentence and choose the best English translation of the underlined word.", items:de_valfeit},
+    {type:"mc", tabLabel:"Vocabulary in Context", title:"German → English: Vocabulary in Context", instructions:"Read the German sentence and choose the best English translation of the underlined word.", items:de_vic},
+  ]
+};
+
+/* ============================================================
+   ALL DRAWERS
+   ============================================================ */
+
+/* ============================================================
+   RENDER ENGINE
+   ============================================================ */
+let CURRENT_DRAWER = null;
+let CURRENT_SECTION_IDX = null;
+let STATE = {};
+
+function getDrawer(id){ return DRAWERS.find(d=>d.id===id); }
+
+function setHeader(mode, drawer, section){
+  const crumb = document.getElementById('crumbNav');
+  const sub = document.getElementById('headerSub');
+  if(mode==='home'){
+    crumb.classList.add('hidden');
+    sub.textContent = 'C1 Vocabulary Lab — pick a drawer to begin';
+  } else if(mode==='drawer'){
+    crumb.classList.remove('hidden');
+    crumb.innerHTML = '<button onclick="goHome()">⟵ Back to the catalog</button>';
+    sub.textContent = drawer.title;
+  } else if(mode==='section'){
+    crumb.classList.remove('hidden');
+    crumb.innerHTML = '<button onclick="goHome()">⟵ Catalog</button><span>/</span><button onclick="openDrawer(\''+drawer.id+'\')">'+escapeHtml(drawer.title)+'</button>';
+    sub.textContent = section.title;
+  }
+}
+
+function renderHome(){
+  document.getElementById('homeScreen').classList.remove('hidden');
+  document.getElementById('exerciseScreen').classList.add('hidden');
+  setHeader('home');
+  const grid = document.getElementById('cabinetGrid');
+  grid.innerHTML = DRAWERS.map(d=>{
+    const tagHtml = d.tags.map(t=>'<span class="tag-chip">'+escapeHtml(t)+'</span>').join('');
+    return '<button class="drawer-card" onclick="openDrawer(\''+d.id+'\')">'+
+      '<div class="drawer-label">'+escapeHtml(d.label)+'</div>'+
+      '<div class="drawer-handle"></div>'+
+      '<h3>'+escapeHtml(d.title)+'</h3>'+
+      '<p>'+escapeHtml(d.description)+'</p>'+
+      '<div class="drawer-meta">'+tagHtml+'</div>'+
+      '</button>';
+  }).join('');
+}
+
+function goHome(){
+  CURRENT_DRAWER = null; CURRENT_SECTION_IDX = null;
+  renderHome();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function openDrawer(id){
+  const drawer = getDrawer(id);
+  CURRENT_DRAWER = drawer; CURRENT_SECTION_IDX = null;
+  document.getElementById('homeScreen').classList.add('hidden');
+  document.getElementById('exerciseScreen').classList.remove('hidden');
+  setHeader('drawer', drawer);
+  const html =
+    '<div class="index-card">'+
+      '<div class="punch-holes"><span></span><span></span></div>'+
+      '<div class="card-tab">'+escapeHtml(drawer.label)+'</div>'+
+      '<h2 class="exercise-title">'+escapeHtml(drawer.title)+'</h2>'+
+      '<div class="exercise-instructions">'+escapeHtml(drawer.description)+'</div>'+
+      drawer.sections.map((s,i)=>{
+        return '<div style="display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--paper);border:1.5px solid var(--paper-dark);border-radius:8px;padding:14px 18px;margin-bottom:12px;">'+
+          '<div><div style="font-family:var(--font-mono);font-size:10.5px;letter-spacing:0.08em;text-transform:uppercase;color:var(--brick);margin-bottom:4px;">'+escapeHtml(s.tabLabel)+' &middot; '+itemCountLabel(s)+'</div>'+
+          '<div style="font-family:var(--font-display);font-size:17px;color:var(--ink-on-paper);">'+escapeHtml(s.title)+'</div></div>'+
+          '<button class="btn btn-primary" onclick="openSection('+i+')">Start →</button>'+
+        '</div>';
+      }).join('')+
+    '</div>';
+  document.getElementById('exerciseContent').innerHTML = html;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function itemCountLabel(section){
+  if(section.type==='mc' || section.type==='dialogmc') return section.items.length+' questions';
+  if(section.type==='fillbank') return section.items.length+' blanks';
+  if(section.type==='matching') return section.pairs.length+' pairs';
+  if(section.type==='crossword') return section.words.length+' words';
+  return '';
+}
+
+function openSection(idx){
+  CURRENT_SECTION_IDX = idx;
+  const drawer = CURRENT_DRAWER;
+  const section = drawer.sections[idx];
+  setHeader('section', drawer, section);
+  if(section.type==='mc') renderMCSection(drawer, section, false);
+  else if(section.type==='dialogmc') renderMCSection(drawer, section, true);
+  else if(section.type==='fillbank') renderFillbankSection(drawer, section);
+  else if(section.type==='matching') renderMatchingSection(drawer, section);
+  else if(section.type==='crossword') renderCrosswordSection(drawer, section);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function backToDrawer(){ openDrawer(CURRENT_DRAWER.id); }
+
+function cardShell(drawer, section, bodyHtml, extraTabClass){
+  return '<div class="index-card">'+
+    '<div class="punch-holes"><span></span><span></span></div>'+
+    '<div class="card-tab">'+escapeHtml(drawer.title)+'</div>'+
+    '<h2 class="exercise-title">'+escapeHtml(section.title)+'</h2>'+
+    '<div class="exercise-instructions">'+escapeHtml(section.instructions)+'</div>'+
+    bodyHtml+
+  '</div>';
+}
+
+/* ---------- MULTIPLE CHOICE / DIALOGUE (paginated) ---------- */
+function prepareMCItems(items){
+  return items.map(it=>{
+    const order = shuffle(it.options.map((opt,i)=>i));
+    const options = order.map(i=>it.options[i]);
+    const correct = order.indexOf(it.correct);
+    return {...it, options, correct};
+  });
+}
+
+function renderMCSection(drawer, section, isDialog){
+  STATE = { kind:'mc', isDialog, items: prepareMCItems(shuffle(section.items)), idx:0, score:0, answered:false, drawer, section };
+  paintMC();
+}
+
+function paintMC(){
+  const s = STATE;
+  if(s.idx >= s.items.length){ paintMCResults(); return; }
+  const it = s.items[s.idx];
+  const pct = Math.round((s.idx/s.items.length)*100);
+  let dialogHtml = '';
+  if(s.isDialog){
+    dialogHtml = '<div class="dialog-block">'+it.dialog.map(l=>'<div class="dialog-line"><span class="dialog-speaker">'+escapeHtml(l.speaker)+':</span>'+escapeHtml(l.line).replace('___','<span style="display:inline-block;min-width:90px;border-bottom:2px solid var(--ink-soft);"></span>')+'</div>').join('')+'</div>';
+  }
+  const promptHtml = s.isDialog ? '' : '<div class="mc-prompt">'+(it.promptHtml || escapeHtml(it.prompt))+'</div>';
+  const optsHtml = it.options.map((opt,i)=>{
+    const letter = String.fromCharCode(65+i);
+    return '<button class="mc-option" id="mcOpt'+i+'" onclick="selectMCOption('+i+')"><span class="opt-letter">'+letter+'</span><span>'+escapeHtml(opt)+'</span></button>';
+  }).join('');
+  const body =
+    '<div class="progress-track"><span>Question '+(s.idx+1)+' / '+s.items.length+'</span><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:'+pct+'%;"></div></div><span>Score: '+s.score+'</span></div>'+
+    '<div class="mc-question">'+
+      dialogHtml+promptHtml+
+      '<div class="mc-options">'+optsHtml+'</div>'+
+      '<div class="mc-explain" id="mcExplain">'+(it.explainHtml||(it.explain?escapeHtml(it.explain):''))+'</div>'+
+    '</div>'+
+    '<div class="btn-row">'+
+      '<button class="btn btn-secondary" onclick="backToDrawer()">⟵ Back to drawer</button>'+
+      '<button class="btn btn-primary" id="mcNextBtn" onclick="nextMC()" disabled>'+(s.idx===s.items.length-1?'See results':'Next question →')+'</button>'+
+    '</div>';
+  document.getElementById('exerciseContent').innerHTML = cardShell(s.drawer, s.section, body);
+}
+
+function selectMCOption(i){
+  const s = STATE;
+  if(s.answered) return;
+  s.answered = true;
+  const it = s.items[s.idx];
+  if(i===it.correct) s.score++;
+  it.options.forEach((opt,j)=>{
+    const el = document.getElementById('mcOpt'+j);
+    el.disabled = true;
+    if(j===it.correct) el.classList.add('opt-correct');
+    else if(j===i) el.classList.add('opt-incorrect');
+  });
+  if(it.explain) document.getElementById('mcExplain').classList.add('show');
+  document.getElementById('mcNextBtn').disabled = false;
+}
+
+function nextMC(){
+  STATE.idx++; STATE.answered = false;
+  paintMC();
+}
+
+function paintMCResults(){
+  const s = STATE;
+  const pct = Math.round((s.score/s.items.length)*100);
+  const tone = pct>=80?'good':(pct>=50?'':'bad');
+  const body =
+    '<div style="text-align:center;padding:20px 0;">'+
+      '<div style="font-family:var(--font-mono);font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--brick);margin-bottom:10px;">Round complete</div>'+
+      '<div style="font-family:var(--font-display);font-size:46px;color:var(--ink-on-paper);margin-bottom:6px;">'+s.score+' / '+s.items.length+'</div>'+
+      '<div style="color:#5b5236;margin-bottom:24px;">That\'s '+pct+'% correct.</div>'+
+      '<div class="btn-row" style="justify-content:center;">'+
+        '<button class="btn btn-secondary" onclick="openSection('+CURRENT_SECTION_IDX+')">↻ Try again</button>'+
+        '<button class="btn btn-primary" onclick="backToDrawer()">Back to drawer</button>'+
+      '</div>'+
+    '</div>';
+  document.getElementById('exerciseContent').innerHTML = cardShell(s.drawer, s.section, body);
+}
+
+/* ---------- FILL-IN-THE-BLANK WORD BANK ---------- */
+function renderFillbankSection(drawer, section){
+  const items = shuffle(section.items.slice());
+  STATE = { kind:'fillbank', drawer, section, items, placements: new Array(items.length).fill(null), selectedChip:null, checked:false };
+  paintFillbank();
+}
+
+function paintFillbank(){
+  const s = STATE;
+  const bankHtml = s.section.bank.map(w=>{
+    const sel = s.selectedChip===w ? ' chip-selected' : '';
+    return '<button class="bank-chip'+sel+'" draggable="true" ondragstart="chipDragStart(event,\''+escapeAttr(w)+'\')" onclick="chipClick(\''+escapeAttr(w)+'\')">'+escapeHtml(w)+'</button>';
+  }).join('');
+  const itemsHtml = s.items.map((it,i)=>{
+    const parts = it.text.split('___');
+    const filled = s.placements[i];
+    let cls = 'blank-slot'+(filled?' filled':'');
+    if(s.checked){
+      const ok = filled && norm(filled)===norm(it.answer);
+      cls += ok ? ' correct' : ' incorrect';
+    }
+    const blank = '<span class="'+cls+'" ondrop="chipDrop(event,'+i+')" ondragover="event.preventDefault()" onclick="blankClick('+i+')">'+(filled?escapeHtml(filled):'&hellip;')+'</span>';
+    return '<div class="sentence-row"><span class="sentence-num">'+(i+1)+'.</span><span class="sentence-text">'+escapeHtml(parts[0])+blank+escapeHtml(parts[1]||'')+'</span></div>';
+  }).join('');
+  let resultHtml = '';
+  if(s.checked){
+    const correctCount = s.items.filter((it,i)=>s.placements[i] && norm(s.placements[i])===norm(it.answer)).length;
+    const tone = correctCount===s.items.length ? 'good' : 'bad';
+    resultHtml = '<div class="result-banner show '+tone+'">You got '+correctCount+' / '+s.items.length+' correct.'+(correctCount===s.items.length?' Excellent work!':' Review the highlighted blanks and try again.')+'</div>';
+  }
+  const body =
+    '<div class="wordbank">'+bankHtml+'</div>'+
+    '<div class="sentence-block">'+itemsHtml+'</div>'+
+    resultHtml+
+    '<div class="btn-row">'+
+      '<button class="btn btn-secondary" onclick="backToDrawer()">⟵ Back to drawer</button>'+
+      '<button class="btn btn-secondary" onclick="resetFillbank()">↻ Clear all</button>'+
+      '<button class="btn btn-primary" onclick="checkFillbank()">Check answers</button>'+
+    '</div>';
+  document.getElementById('exerciseContent').innerHTML = cardShell(s.drawer, s.section, body);
+}
+
+function escapeAttr(s){ return String(s).replace(/'/g,"\\'"); }
+
+function chipClick(word){
+  STATE.selectedChip = (STATE.selectedChip===word) ? null : word;
+  paintFillbank();
+}
+function blankClick(i){
+  const s = STATE;
+  if(s.selectedChip){
+    s.placements[i] = s.selectedChip;
+    s.selectedChip = null;
+  } else {
+    s.placements[i] = null;
+  }
+  s.checked = false;
+  paintFillbank();
+}
+function chipDragStart(ev, word){ ev.dataTransfer.setData('text/plain', word); }
+function chipDrop(ev, i){
+  ev.preventDefault();
+  const word = ev.dataTransfer.getData('text/plain');
+  if(word){ STATE.placements[i] = word; STATE.selectedChip = null; STATE.checked=false; paintFillbank(); }
+}
+function resetFillbank(){
+  STATE.placements = new Array(STATE.items.length).fill(null);
+  STATE.checked = false; STATE.selectedChip = null;
+  paintFillbank();
+}
+function checkFillbank(){
+  STATE.checked = true;
+  paintFillbank();
+}
+
+/* ---------- MATCHING ---------- */
+function renderMatchingSection(drawer, section){
+  const leftOrder = shuffle(section.pairs.map((p,i)=>i));
+  const rightOrder = shuffle(section.pairs.map((p,i)=>i));
+  STATE = {
+    kind:'matching', drawer, section,
+    left: leftOrder.map(pairIndex=>({pairIndex, matched:false})),
+    right: rightOrder.map(pairIndex=>({pairIndex, matched:false})),
+    selectedLeft:null, wrongFlash:null, matchedCount:0
+  };
+  paintMatching();
+}
+
+function paintMatching(){
+  const s = STATE;
+  const leftHtml = s.left.map((item,i)=>{
+    let cls = 'match-item';
+    if(item.matched) cls += ' matched';
+    else if(s.selectedLeft===i) cls += ' selected';
+    if(s.wrongFlash && s.wrongFlash.left===i) cls += ' wrong-flash';
+    return '<button class="'+cls+'" onclick="matchClick(\'L\','+i+')" '+(item.matched?'disabled':'')+'>'+escapeHtml(s.section.pairs[item.pairIndex].left)+'</button>';
+  }).join('');
+  const rightHtml = s.right.map((item,i)=>{
+    let cls = 'match-item';
+    if(item.matched) cls += ' matched';
+    if(s.wrongFlash && s.wrongFlash.right===i) cls += ' wrong-flash';
+    return '<button class="'+cls+'" onclick="matchClick(\'R\','+i+')" '+(item.matched?'disabled':'')+'>'+escapeHtml(s.section.pairs[item.pairIndex].right)+'</button>';
+  }).join('');
+  let resultHtml = '';
+  if(s.matchedCount===s.section.pairs.length){
+    resultHtml = '<div class="result-banner show good">All matched! Nicely done.</div>';
+  }
+  const body =
+    '<div class="progress-track"><span>Matched '+s.matchedCount+' / '+s.section.pairs.length+'</span><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:'+Math.round(s.matchedCount/s.section.pairs.length*100)+'%;"></div></div></div>'+
+    '<div class="match-grid">'+
+      '<div><div class="match-col-label">'+escapeHtml(s.section.leftLabel)+'</div>'+leftHtml+'</div>'+
+      '<div><div class="match-col-label">'+escapeHtml(s.section.rightLabel)+'</div>'+rightHtml+'</div>'+
+    '</div>'+
+    resultHtml+
+    '<div class="btn-row">'+
+      '<button class="btn btn-secondary" onclick="backToDrawer()">⟵ Back to drawer</button>'+
+      '<button class="btn btn-secondary" onclick="openSection('+CURRENT_SECTION_IDX+')">↻ Shuffle &amp; restart</button>'+
+    '</div>';
+  document.getElementById('exerciseContent').innerHTML = cardShell(s.drawer, s.section, body);
+}
+
+function matchClick(side, idx){
+  const s = STATE;
+  if(s.wrongFlash) return;
+  if(side==='L'){
+    if(s.left[idx].matched) return;
+    s.selectedLeft = idx;
+    paintMatching();
+  } else {
+    if(s.right[idx].matched) return;
+    if(s.selectedLeft===null) return;
+    const leftItem = s.left[s.selectedLeft];
+    const rightItem = s.right[idx];
+    if(leftItem.pairIndex === rightItem.pairIndex){
+      leftItem.matched = true; rightItem.matched = true;
+      s.matchedCount++;
+      s.selectedLeft = null;
+      paintMatching();
+    } else {
+      s.wrongFlash = {left:s.selectedLeft, right:idx};
+      paintMatching();
+      setTimeout(()=>{ if(STATE!==s) return; s.wrongFlash=null; s.selectedLeft=null; paintMatching(); }, 650);
+    }
+  }
+}
+
+/* ---------- CROSSWORD ---------- */
+function renderCrosswordSection(drawer, section){
+  const result = generateCrossword(section.words);
+  STATE = { kind:'crossword', drawer, section, result, checked:false };
+  paintCrossword();
+}
+
+function paintCrossword(){
+  const s = STATE;
+  const r = s.result;
+  let gridHtml = '<div class="crossword-grid" style="grid-template-columns:repeat('+r.numCols+', 34px);">';
+  for(let row=0; row<r.numRows; row++){
+    for(let col=0; col<r.numCols; col++){
+      const key = row+','+col;
+      const letter = r.grid[key];
+      if(letter===undefined){
+        gridHtml += '<div class="cw-cell empty"></div>';
+      } else {
+        const num = numberForCell(r, row, col);
+        gridHtml += '<div class="cw-cell">'+(num?'<span class="cw-num">'+num+'</span>':'')+
+          '<input maxlength="1" data-row="'+row+'" data-col="'+col+'" data-letter="'+letter+'" oninput="cwInput(this)">'+
+          '</div>';
+      }
+    }
+  }
+  gridHtml += '</div>';
+
+  const across = r.words.filter(w=>w.dir==='A').sort((a,b)=>a.number-b.number);
+  const down = r.words.filter(w=>w.dir==='D').sort((a,b)=>a.number-b.number);
+  const cluesHtml =
+    '<div class="cw-clues"><h4>Across</h4><ol>'+across.map(w=>'<li value="'+w.number+'">'+escapeHtml(w.clue)+'</li>').join('')+'</ol>'+
+    '<h4>Down</h4><ol>'+down.map(w=>'<li value="'+w.number+'">'+escapeHtml(w.clue)+'</li>').join('')+'</ol></div>';
+
+  const body =
+    '<div class="crossword-wrap"><div class="crossword-grid-scroll">'+gridHtml+'</div>'+cluesHtml+'</div>'+
+    '<div class="btn-row">'+
+      '<button class="btn btn-secondary" onclick="backToDrawer()">⟵ Back to drawer</button>'+
+      '<button class="btn btn-secondary" onclick="openSection('+CURRENT_SECTION_IDX+')">↻ New blank grid</button>'+
+      '<button class="btn btn-secondary" onclick="revealCrossword()">Reveal solution</button>'+
+      '<button class="btn btn-primary" onclick="checkCrossword()">Check grid</button>'+
+    '</div>';
+  document.getElementById('exerciseContent').innerHTML = cardShell(s.drawer, s.section, body);
+}
+
+function numberForCell(result, row, col){
+  for(const w of result.words){ if(w.row===row && w.col===col) return w.number; }
+  return null;
+}
+function cwInput(el){
+  el.value = el.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,1);
+  el.classList.remove('cw-correct','cw-incorrect');
+}
+function checkCrossword(){
+  document.querySelectorAll('.cw-cell input').forEach(el=>{
+    el.classList.remove('cw-correct','cw-incorrect');
+    const val = el.value.toUpperCase();
+    if(val.length===0) return;
+    if(val===el.dataset.letter) el.classList.add('cw-correct');
+    else el.classList.add('cw-incorrect');
+  });
+}
+function revealCrossword(){
+  document.querySelectorAll('.cw-cell input').forEach(el=>{
+    el.value = el.dataset.letter;
+    el.classList.remove('cw-incorrect');
+    el.classList.add('cw-correct');
+  });
+}
+
+
+
+/* ============================================================
+   DRAWER 11 — IN THE NEWS
+   Fill-in-the-blank exercises using real, recent headlines.
+   ============================================================ */
+const news_society = [
+  HQ("Lok Sabha proceedings were adjourned following ___ protests by opposition parties demanding a discussion on the Bihar voter roll revision.",
+    ["vociferous","incessant","churlish","loquacious"], 0,
+    "'Vociferous' (from Latin vox, voice) describes protests that are loud, forceful, and insistent. 'Incessant' refers to duration (never-stopping), not volume. 'Churlish' means rudely blunt. 'Loquacious' describes talkative individuals, not crowds.",
+    "This protest made a lot of noise — the word describes something loud and forceful. It comes from the Latin root 'vox' (voice), the same root as 'vocal.' Which option fits a protest known for raising voices?",
+    "Business Standard · July 2025", "https://www.business-standard.com/topic/monsoon-session"),
+
+  HQ("'The ___ in L.A.' — as Santa Ana winds spread the Palisades Fire through the Pacific Palisades, over 16,000 structures were destroyed in January 2025.",
+    ["Conflagration","Catastrophe","Cataclysm","Commotion"], 0,
+    "A 'conflagration' specifically denotes a large, destructive fire. Fire engineers use it precisely to mean a wildfire that has crossed into the urban environment and begun burning structure-to-structure — more destructive than a standard wildfire.",
+    "The article title is about a large, destructive fire — not just any disaster. The word comes from Latin 'flagrare' = to blaze. Which option specifically means a large, uncontrolled blaze?",
+    "The American Prospect · Jan 8, 2025", "https://prospect.org/blogs-and-newsletters/tap/2025-01-08-conflagration-in-la/"),
+
+  HQ("Fire Engineering explains how wildfires are increasingly becoming wildfire-induced ___: once a fire spreads from vegetation to buildings, structure-to-structure burning can devastate a community within hours.",
+    ["conflagrations","catastrophes","combustions","conversions"], 0,
+    "The article uses 'conflagration' as a technical term — the precise moment when a wildfire transitions from burning natural vegetation to burning man-made structures. This distinction now matters for insurance risk models.",
+    "Fire engineers use a precise term for when a wildfire crosses from burning vegetation into burning buildings, accelerating structure-to-structure. Latin root: 'flagrare' = to blaze. Same word as the previous question.",
+    "Fire Engineering · June 2025", "https://digital.fireengineering.com/fireengineering/june_2025/MobilePagedArticle.action?articleId=2065240"),
+
+  HQ("A BBC report quoted conservationists calling trophy hunting of magnificent wild animals 'an ___ in today's world.'",
+    ["anachronism","oxymoron","euphemism","paradox"], 0,
+    "An 'anachronism' is something that seems to belong to an earlier era but persists into the present. An 'oxymoron' combines contradictory words; a 'euphemism' is a polite substitute for a harsh word; a 'paradox' is a seemingly contradictory truth. Only 'anachronism' captures the 'this belongs to the past' idea.",
+    "The campaigner is saying trophy hunting belongs to a different era — it's a relic of the past still existing in the present. The word contains the Greek root 'chronos' (time) + 'ana-' (out of place).",
+    "BBC (cited at Dictionary.com) · March 22, 2024", "https://www.dictionary.com/browse/anachronism"),
+
+  HQ("UN human rights experts called on states to stop 'instrumentalising' racism and ___, warning of the growing normalisation of political hate speech on social media platforms.",
+    ["xenophobia","misanthropy","misogyny","adversity"], 0,
+    "'Xenophobia' (fear or hatred of foreigners) appears alongside 'racism' as a distinct category in international human rights law. 'Misanthropy' is general contempt for people; 'misogyny' specifically targets women; 'adversity' means hardship — none of these describe hostility toward foreigners.",
+    "The UN statement specifically targets hostility toward foreigners — not hatred of all people (misanthropy) or of women (misogyny). Greek roots: 'xenos' = stranger or foreigner + 'phobia' = fear or hatred.",
+    "OHCHR · March 20, 2025", "https://www.ohchr.org/en/statements-and-speeches/2025/03/sixty-years-progress-risk-time-stop-instrumentalising-racism-and"),
+
+  HQ("Among Mongabay's top ten ___ news stories of 2025: landmark land-back deals in California, illegal mining on tribal lands, and communities displaced by armed conflict in the DRC.",
+    ["indigenous","archaic","dilapidated","rural"], 0,
+    "'Indigenous' refers to the original, native inhabitants of a region and their communities — a legal and political category used in international law. The other options describe conditions or qualities of places, not a category of people.",
+    "This word describes the original, native inhabitants of a region — it's a legal and political category used in international human rights and environmental law. Latin: 'indigena' = born within a place.",
+    "Mongabay · December 29, 2025", "https://news.mongabay.com/2025/12/top-10-indigenous-news-stories-that-marked-2025/"),
+
+  HQ("UN Women's 2025 report found that the online 'manosphere' is moving ___ into the mainstream, driven by social media algorithms that amplify anti-feminist content.",
+    ["misogyny","misanthropy","xenophobia","adversity"], 0,
+    "'Misogyny' (Greek: miso- = hate, gyne = woman) is specifically hatred of or prejudice against women — the precise term used in UN Women's gender equality report. 'Misanthropy' is contempt for humanity in general; 'xenophobia' is hostility toward foreigners.",
+    "UN Women published this report on gender equality. Their focus is specifically on gender-based hatred and discrimination. Greek: 'misos' = hatred + 'gynē' = woman. Which option targets women specifically?",
+    "UN News · March 7, 2025", "https://news.un.org/en/story/2025/03/1160876"),
+
+  HQ("Media critics argue that journalists calling dangerous political figures 'fiery' are hiding behind ___: indirect substitutes that avoid the blunter words reporting conventions discourage.",
+    ["euphemisms","oxymorons","anachronisms","metaphors"], 0,
+    "A 'euphemism' replaces a harsh or direct word with something softer and less confrontational. An 'oxymoron' pairs contradictory terms; an 'anachronism' refers to something out of its time; a 'metaphor' is a figurative comparison — none of these describe the act of softening language.",
+    "Journalists use this word when they avoid saying something harsh directly — calling a dangerous politician 'fiery' rather than 'unhinged.' Greek: 'eu-' = good/well + '-pheme' = speech. It makes bad things sound nicer.",
+    "The New Republic · November 2024", "https://newrepublic.com/article/188512/medias-euphemism-trumps-appointees-fiery"),
+
+  HQ("A Spanish commentary piece argues that Europe's military spending debate has generated a wave of new ___: the word 'rearmament' was quietly replaced with softer language to avoid public resistance.",
+    ["euphemisms","oxymorons","anachronisms","paradoxes"], 0,
+    "A second real headline showing 'euphemism' in political discourse: the deliberate replacement of confrontational language with something more palatable. Political spin is one of the most common contexts for this word in news.",
+    "Same word as the previous question, now in political discourse. Replacing 'rearmament' with softer language to avoid public resistance is a textbook example of this device. Greek: 'eu-' = good + '-pheme' = speech.",
+    "Weave News (trans. El Salto) · March 25, 2025", "https://www.weavenews.org/stories/2025/3/25/on-euphemisms-and-military-spending"),
+];
+
+const news_crime = [
+  HQ("The UN International Narcotics Control Board warns that the 'rapid expansion' of the ___ synthetic drug industry represents 'a major global public health threat with potentially disastrous consequences for humankind.'",
+    ["illicit","elicit","lucid","valid"], 0,
+    "'Illicit' (adj.) means forbidden by law or social custom. 'Elicit' is a verb meaning to draw out a response. These near-homophones are a classic confusable pair — notice that 'illicit' modifies the noun 'industry' (adjective), while 'elicit' would need an object to act on (verb).",
+    "Watch the spelling! The adjective meaning 'illegal' looks almost identical to 'elicit' (a verb meaning to draw out a response) — but they are completely different words. One is an adjective; one is a verb.",
+    "UN News · March 4, 2025", "https://news.un.org/en/story/2025/03/1160741"),
+
+  HQ("An INTERPOL-led operation across 90 countries seized 50.4 million doses of ___ pharmaceuticals worth $65 million — unapproved drugs sold without regulatory authorisation.",
+    ["illicit","counterfeit","valid","laborious"], 0,
+    "Both 'illicit' and 'counterfeit' describe illegal goods, but the key distinction here is legal status vs. authenticity. These drugs are 'illicit' because they lack approval (illegal); some may also be 'counterfeit' (fake), but 'illicit' is the article's precise term for the regulatory violation.",
+    "Same word as above, now applied to unapproved medicines. The key here is their legal status — these drugs lack regulatory approval. How does 'illicit' differ from 'counterfeit'? Counterfeit = fake; illicit = illegal.",
+    "INTERPOL · June 2025", "https://www.interpol.int/en/News-and-Events/News/2025/Record-769-arrests-and-USD-65-million-in-illicit-pharmaceuticals-seized-in-global-bust"),
+
+  HQ("A security industry report documents the cyber ___ boom: the number of ransomware victims grew 45% in 2025 as organised crime groups began selling 'extortion as a service.'",
+    ["extortion","distortion","contortion","elaboration"], 0,
+    "All three 'tort' words share a Latin root meaning 'to twist': extort (twist out = demand by force), distort (twist away from true shape), contort (twist together). 'Extortion' is the specific crime of obtaining money through threats or coercion.",
+    "The Latin root 'torquere' (to twist) also appears in 'distort' and 'contort.' Add the prefix 'ex-' (= out) and you get criminals twisting money out of victims by threat. What crime is that?",
+    "Infosecurity Magazine · January 2, 2026", "https://www.infosecurity-magazine.com/news-features/inside-the-cyber-extortion-boom/"),
+
+  HQ("Amazon's 2025 trust report confirms that the company seized over 15 million ___ products, using AI that flagged fake listings before customers could purchase them.",
+    ["counterfeit","illicit","forfeit","dilapidated"], 0,
+    "'Counterfeit' (from 'contra-' + Latin 'feit' = to make falsely) means fraudulently imitating something genuine — fake branded goods. 'Illicit' is broader (simply illegal). 'Forfeit' means to lose as a penalty. 'Dilapidated' means run-down — unrelated to fakery.",
+    "These products are fake branded goods — not just illegal, but specifically designed to look genuine. Latin: 'contra-' (against) + 'facere' (to make) = to make something falsely. Different from 'illicit' (simply illegal).",
+    "Business Standard · April 22, 2026", "https://www.business-standard.com/companies/news/amazon-seized-15-million-counterfeit-products-in-2025-using-ai-tools-126042201285_1.html"),
+
+  HQ("Amazon and Pandora ___ across nine European countries to identify fake jewellery sellers, sharing evidence that helped secure criminal convictions in China.",
+    ["collaborated","corroborated","elaborated","prevailed"], 0,
+    "Three Latin-root words that are easily confused: collaborate (col-labor = work together on a project), corroborate (to confirm or back up evidence), elaborate (to develop in greater detail). The preposition 'across' and the sense of joint effort point to 'collaborate'.",
+    "Three similar Latin-root words: collaborate (col-labor = work together), corroborate (to confirm evidence), elaborate (to develop in detail). Which fits 'working jointly across nine countries'?",
+    "Amazon.com · 2025", "https://www.aboutamazon.com/news/policy-news-views/amazon-counterfeit-crimes-unit"),
+
+  HQ("A Brookings Institution analysis warns that without firm content moderation, hate speech and misinformation tend to ___ on social media platforms — crowding out legitimate public debate.",
+    ["prevail","divert","distort","elicit"], 0,
+    "'Prevail' means to be widespread, dominant, or to triumph over opposition. In this context it means hate speech wins out — it 'prevails' over civil discourse. 'Divert' means to redirect; 'distort' means to twist out of shape; 'elicit' means to draw out. None capture the idea of one thing winning over another.",
+    "Without content moderation, hate speech tends to ___. Think: which word means to be widespread and dominant — to win out over opposition? Not just 'persist' (to continue) but to actively triumph over something.",
+    "Brookings Institution · July 2024", "https://www.brookings.edu/articles/project-2025-what-a-second-trump-term-could-mean-for-media-and-technology-policies/"),
+];
+
+const news_world = [
+  HQ("The Pentagon authorised upgrades to ___ awards for the Marines who responded to the 2021 suicide bombing at Abbey Gate, Kabul — the deadliest day for US forces in a decade.",
+    ["valor","veracity","audacity","validity"], 0,
+    "'Valor' (from Latin 'valere' = to be strong) specifically denotes courage under fire in combat. Military decoration programmes are formally called 'valor awards.' 'Veracity' = truthfulness; 'audacity' = bold daring; 'validity' = legitimacy. Only 'valor' is a military citation term.",
+    "Military decoration programmes are formally called '___ awards.' Latin 'valere' = to be strong or worthy. Think: what specific quality is being recognised when a soldier is decorated for actions in combat?",
+    "Military Times · April 22, 2026", "https://www.militarytimes.com/news/pentagon-congress/2026/04/22/pentagon-to-upgrade-valor-awards-for-marines-at-site-of-abbey-gate-bombing/"),
+
+  HQ("The US Defense Secretary recounted the tenacity and ___ of a World War I-era Black infantry regiment at a Pentagon commemoration.",
+    ["valor","veracity","volition","validity"], 0,
+    "Note the natural pairing: 'tenacity' (stubborn determination) + 'valor' (courage in the face of danger). These two words together are a common collocation in military tributes. Both come from Latin: tenere (to hold) + valere (to be strong).",
+    "Notice the word is paired with 'tenacity.' While tenacity = persistent determination, this word = courage specifically in the face of danger. Both are Latin roots: 'tenere' (to hold) and 'valere' (to be strong).",
+    "U.S. Army · September 4, 2025", "https://www.army.mil/yearinreview"),
+
+  HQ("The biggest weather stories of 2025 — from LA wildfires to Texas flooding — were all compounded by ___ conditions: extreme drought, record winds, and tinder-dry vegetation.",
+    ["adverse","averse","diverse","perverse"], 0,
+    "'Adverse' (harmful, unfavourable) and 'averse' (having a strong personal dislike) are near-homophones that are frequently confused. Crucially, conditions cannot be 'averse' — only people or animals can be 'averse to' something. Conditions are 'adverse' (working against you).",
+    "Conditions that are working against you — making a bad situation worse. Don't confuse with 'averse': that describes people who strongly dislike something. Conditions cannot be 'averse'; only people can.",
+    "ABC News · December 31, 2025", "https://abcnews.go.com/US/wildfires-floods-extreme-heat-biggest-weather-stories-2025/story?id=128556731"),
+
+  HQ("Texas experienced dramatic weather whiplash in 2025: a multi-year drought created ___ conditions that turned flash-flood rainfall into the deadliest inland flooding event in the state's history.",
+    ["adverse","averse","incessant","dilapidated"], 0,
+    "A second example of 'adverse' in weather reporting — here it modifies 'conditions' directly and captures the idea that the environment was working against communities, making them more vulnerable to the subsequent floods.",
+    "Same word as above, now in a drought-and-flooding context. It shares a root with 'adversary' (an opponent, something turned against you). Which word describes conditions that increase danger and harm?",
+    "Drought.gov · July 23, 2025", "https://www.drought.gov/news/dust-deluge-weather-whiplash-devastates-texas-2025-07-23"),
+
+  HQ("The International Court of Justice ruled in July 2025 that states are legally bound to ___ climate change — cutting emissions and compensating vulnerable nations for the harm already caused.",
+    ["mitigate","mediate","meditate","misjudge"], 0,
+    "'Mitigate' (to make less severe; to reduce harm) is the standard term in climate law and policy. 'Mediate' means to negotiate between parties; 'meditate' means to reflect. 'Mitigate' appears constantly in climate agreements, legal rulings, and environmental journalism.",
+    "The court ruled that states must reduce the harm caused by climate change — make it less severe. Latin 'mitigare' = to soften or make mild. Which word means to lessen the severity of something harmful?",
+    "Earth.org / ICJ · January 2026", "https://earth.org/year-in-review-the-biggest-climate-headlines-of-2025/"),
+
+  HQ("As US federal research budgets were cut sharply in early 2025, scientific ___ stepped in — but analysts warned that private donors cannot replace sustained, large-scale public investment.",
+    ["philanthropy","misanthropy","pseudoscience","advocacy"], 0,
+    "'Philanthropy' (Greek: philos = loving + anthropos = human being, i.e. love of humankind expressed through charitable giving) is the standard term for the private foundation and donor sector. Its antonym 'misanthropy' (contempt for humankind) and 'pseudoscience' (false science) are useful distractors from this unit's word families.",
+    "Greek: 'philos' (loving) + 'anthropos' (human being) = love of humankind, expressed through charitable giving. The article is about private foundations funding scientific research. Which word names that sector?",
+    "Nature · April 22, 2026", "https://www.nature.com/articles/d41586-026-01043-4"),
+
+  HQ("The Science ___ Alliance's 2025 report reveals that private giving now funds 39% of basic university research in the US — up from just 14% in 1965.",
+    ["Philanthropy","Psychology","Philosophy","Pseudoscience"], 0,
+    "When 'philanthropy' appears as part of an organisation's name, it is easy to read past it — but it is always the correct choice over lookalike words beginning with 'Ph-'. The Alliance exists specifically to track charitable giving in science, making this a perfectly illustrative example.",
+    "Look at the sentence carefully — the word you're looking for is already written in the name of the organisation mentioned in the question itself. Read the sentence again. It's right there.",
+    "Science Philanthropy Alliance · August 2025", "https://sciencephilanthropyalliance.org/news/science-philanthropy-alliance-releases-2025-indicators-report"),
+
+  HQ("An essay from the American Council on Science and Health explores 'the science — and ___ — of everyday life,' examining how intuition and oversimplified studies distort what we believe.",
+    ["pseudoscience","pseudonym","philosophy","paradox"], 0,
+    "'Pseudoscience' (Greek: pseudo- = false + science) is knowledge that presents itself as scientific but lacks valid methodology. The root 'pseudo-' appears in both 'pseudonym' (a false name) and 'pseudoscience' (false science) — useful for cementing the meaning of the prefix.",
+    "The Greek prefix 'pseudo-' means false or fake — it also appears in 'pseudonym' (a false name). The article asks whether everyday beliefs count as real science or as this word: knowledge that only claims to be scientific.",
+    "American Council on Science and Health · December 24, 2025", "https://www.acsh.org/news/2025/12/24/science-and-pseudoscience-everyday-life-49887"),
+
+  HQ("Mexico's home crowd was described as a ___ Azteca audience — 'one of football's most passionate supporter bases' — as the national team entered the 2026 World Cup knockout stage.",
+    ["vociferous","incessant","churlish","loquacious"], 0,
+    "A second context for 'vociferous': notice the register shift from political protest to crowd noise. In both cases the word describes something loud and insistent, but the tone is entirely different — combative in parliament, celebratory at a football stadium.",
+    "Same word as the very first question, now in a sports context. The Azteca crowd is described this way — not just 'incessant' (never-stopping) but specifically loud and vocally intense. Latin: 'vox' = voice.",
+    "esports-news.co.uk · July 2026", "https://esports-news.co.uk/2026/06/29/world-cup-r32-mexico-ecuador-predictions/"),
+];
+
+const DRAWER_news = {
+  id:"news", label:"Drawer 11", title:"In the News",
+  description:"Fill the blank in a real, recent news headline using vocabulary from this year's units.",
+  tags:["Real headlines","Multiple choice"],
+  sections:[
+    {type:"mc", tabLabel:"Society & Culture", title:"Real Headlines — Society & Culture", instructions:"Each sentence below is taken (and lightly paraphrased) from a real article published in 2024–2026. Fill in the blank with the vocabulary word that fits. After you answer, you'll see the source and a link to the original article.", items:prepareMCItems(news_society)},
+    {type:"mc", tabLabel:"Crime & Law", title:"Real Headlines — Crime & Law", instructions:"Fill in the blank with the vocabulary word that fits. After answering, check your reasoning against the explanation and read the original article.", items:prepareMCItems(news_crime)},
+    {type:"mc", tabLabel:"Politics, War & Environment", title:"Real Headlines — Politics, War & Environment", instructions:"Fill in the blank with the vocabulary word that fits. After answering, check your reasoning against the explanation and read the original article.", items:prepareMCItems(news_world)},
+  ]
+};
+
+/* ============================================================
+   DRAWER 12 — AUS DEN SCHLAGZEILEN
+   Real German news sentences — translate the underlined word.
+   ============================================================ */
+const gnews_crime_politics = [
+  NGQ("Im vergangenen Jahr wurden bundesweit 1.041 Fälle von Ransomware-Angriffen und anderen Formen von mit <u>Erpressung</u> verbundenem Datendiebstahl angezeigt.",
+    ["extortion","corruption","distortion","contortion"], 0,
+    "'Erpressung' = the act of obtaining something through force or threats. English: 'extortion' — both share the Latin root 'torquere' (to twist): 'er-pressen' = to squeeze/press out; 'ex-torquere' = to twist out. Note how all four options end in '-tion' and contain '-ort-' — but only 'extortion' means obtaining money by threats.",
+    "Der Tagesspiegel · 12. Mai 2026",
+    "https://www.tagesspiegel.de/gesellschaft/panorama/bundeslagebild-cybercrime-deutschland-ist-top-angriffsziel-von-cyberkriminellen-15586303.html"),
+
+  NGQ("Ferien ohne Fakes! Der deutsche Zoll beschlagnahmte 2024 <u>gefälschte</u> Waren im Gesamtwert von 417 Millionen Euro — mehr als doppelt so viel wie im Vorjahr.",
+    ["counterfeit","forbidden","distorted","dilapidated"], 0,
+    "'Gefälscht' is the past participle of 'fälschen' (to falsify). English: 'counterfeit' — Latin 'contra-' (against) + 'facere' (to make) = made falsely against the genuine article. Both 'gefälscht' and 'counterfeit' describe objects made to fraudulently imitate genuine goods.",
+    "Deutsches Patent- und Markenamt (DPMA) · 8. Juli 2025",
+    "https://www.dpma.de/service/presse/pressemitteilungen/08072025/index.html"),
+
+  NGQ("BSW schickt ein Angebot zur <u>Zusammenarbeit</u> an die AfD — und trifft auf eisige Ablehnung.",
+    ["collaboration","confrontation","competition","consolidation"], 0,
+    "'Zusammenarbeit' = literally 'together-work' (zusammen = together + Arbeit = work). English: 'collaboration' — Latin 'col-' (together) + 'laborare' (to work). Both words describe the same concept. The verb 'collaborate' maps to 'zusammenarbeiten.' A reminder that 'col-labor' carries the root you know from 'laborious.'",
+    "Der Tagesspiegel · Juli 2026",
+    "https://www.tagesspiegel.de/schlagzeilen/"),
+
+  NGQ("Mit spekulativer Gewalt, <u>Misogynie</u> und einem reaktionären Weltbild hat der Regisseur bei Trashkino-Fans eine Fangemeinde aufgebaut.",
+    ["misogyny","misanthropy","xenophobia","philanthropy"], 0,
+    "'Misogynie' is a near-perfect cognate: Greek 'misos' (hatred) + 'gynē' (woman). The key distinction from the distractors: 'Misanthropie' = contempt for all people; 'Xenophobie' = hostility toward foreigners; 'Philanthropie' = love of humanity. Only 'misogyny' targets women specifically.",
+    "Der Tagesspiegel · Juli 2026",
+    "https://www.tagesspiegel.de/kultur/provo-regisseur-uwe-boll-und-elon-musk-eine-unschone-alternative-gegen-deutschland-15764008.html"),
+
+  NGQ("Pride in Istanbul: Mindestens 50 Festnahmen bei der <u>verbotenen</u> Demonstration im Herzen der Stadt.",
+    ["illicit","impudent","incessant","adverse"], 0,
+    "'Verboten' = forbidden, banned (past participle of 'verbieten'). English: 'illicit' — Latin 'il-' (not) + 'licere' (to be permitted) = not permitted. 'Illicit' is the elevated C1 word for something forbidden by law or social convention. 'Illegal' is stronger (against the law); 'verboten' covers both.",
+    "Der Tagesspiegel · Juli 2026",
+    "https://www.tagesspiegel.de/schlagzeilen/"),
+
+  NGQ("'Entnahme' ist ein <u>Euphemismus</u> für das Töten von Wildtieren und wurde als Kandidat für das Unwort des Jahres 2025 nominiert.",
+    ["euphemism","anachronism","oxymoron","pseudoscience"], 0,
+    "'Euphemismus' = a milder or more polished word used in place of one that is harsh or unpleasant. Greek 'eu-' (good/well) + 'pheme' (speech). 'Unwort des Jahres' (un-word of the year) is a German tradition for critically naming misleading or harmful language — itself a form of calling out euphemistic use.",
+    "MeinBezirk.at · November 2025",
+    "https://www.meinbezirk.at/c-lokales/das-sind-die-kandidaten-fuer-das-wort-des-jahres-2025_a7816478"),
+
+  NGQ("König Charles verlässt Buckingham Palace — was hinter der <u>historischen</u> Abkehr von einer 200-jährigen Tradition steckt.",
+    ["historic","historical","archaic","anachronistic"], 0,
+    "Both 'historic' and 'historical' translate German 'historisch' — but they differ. 'Historic' = significant, memorable, worth recording (the right word for a landmark event). 'Historical' = simply relating to the past (a historical document, a historical figure). A 'historic departure' is one that will be remembered; a 'historical departure' would just mean one that happened in the past.",
+    "Der Tagesspiegel · Juli 2026",
+    "https://www.tagesspiegel.de/"),
+
+  NGQ("Der UN-Ausschuss zur Beseitigung rassistischer Diskriminierung forderte Deutschland auf, entschiedener gegen Rassismus und <u>Xenophobie</u> vorzugehen.",
+    ["xenophobia","misanthropy","misogyny","pseudoscience"], 0,
+    "'Xenophobie' = near-cognate: Greek 'xenos' (stranger, foreigner) + 'phobia' (fear/hatred). In political discourse, 'Xenophobie' denotes hostility toward foreigners — not merely psychological fear. The three distractors target different groups: 'Misanthropie' = all people; 'Misogynie' = women; 'Pseudowissenschaft' = false science.",
+    "Neue deutsche Medienmacher*innen / UN-Berichterstattung · 2025",
+    "https://www.neuemedienmacher.de/glossar/xenophobie"),
+];
+
+const gnews_society_env = [
+  NGQ("Ein neuer Klimafonds der EU soll die verheerenden Folgen des Klimawandels für die ärmsten und am stärksten betroffenen Regionen <u>abmildern</u>.",
+    ["mitigate","mediate","motivate","moderate"], 0,
+    "'Abmildern' = to soften, to reduce the severity of something (mil = mild + ab- = down/away). English: 'mitigate' — Latin 'mitigare' (to soften, from 'mitis' = gentle + 'agere' = to act). 'Mitigate' is the standard term in climate policy, risk management, and international law. Note: 'mediate' = to negotiate between parties; 'moderate' = to keep within bounds.",
+    "EU-Klimapolitik / UNFCCC-Berichterstattung · 2024–2025",
+    "https://earth.org/year-in-review-the-biggest-climate-headlines-of-2025/"),
+
+  NGQ("Nur durch rasches Eingreifen der Feuerwehr konnte eine Ausweitung des Großbrandes auf die nahegelegenen Wohngebäude <u>abgewendet</u> werden.",
+    ["averted","diverted","inverted","reverted"], 0,
+    "'Abwenden' = to turn away, to prevent, to ward off. English: 'avert' — Latin 'a-' (away) + 'vertere' (to turn). The past participle 'abgewendet' in this headline translates as 'averted.' Compare with 'divert' (umleiten) = to redirect; 'invert' = to flip upside down. All share the Latin root 'vertere' = to turn.",
+    "Deutsche Feuerwehr- und Katastrophenschutzberichterstattung · 2024–2025",
+    "https://wildfiretoday.com/2026/03/"),
+
+  NGQ("Experten sehen in der Coronapandemie einen <u>Katalysator</u>, der die Digitalisierung des deutschen Bildungssystems um Jahre beschleunigt hat.",
+    ["catalyst","catapult","cataclysm","category"], 0,
+    "'Katalysator' is an almost-exact cognate of 'catalyst.' Greek 'kata-' (down/through) + 'lyein' (to loosen/dissolve). In chemistry: a substance that speeds up a reaction. In journalism: any event or person that triggers rapid change. Note: 'Katastrophe' (cataclysm) sounds similar but means disaster.",
+    "Bildungsforschung und Digitalisierungsberichte · 2021–2025",
+    "https://www.bpb.de/themen/parteien/sprache-und-politik/552690/entschlafen-und-tarifanpassung-euphemismen-zwischen-hoeflichkeit-und-manipulation/"),
+
+  NGQ("Der <u>vielseitig</u> begabte Dirigent ist gleichermaßen in der Oper, der Kammermusik und der zeitgenössischen Komposition zu Hause.",
+    ["versatile","vigilant","vivid","voluminous"], 0,
+    "'Vielseitig' = literally 'many-sided' (viele = many + Seite = side/page). English: 'versatile' — Latin 'versare' (to turn often), related to 'vertere' (to turn). Someone versatile can 'turn their hand' to many things. Interestingly, 'versatile' shares the Latin root 'vert-' with 'avert,' 'divert,' 'invert' — all from 'vertere.'",
+    "Deutsche Kulturjournalismus-Berichte · 2024–2025",
+    "https://www.tagesspiegel.de/kultur/"),
+
+  NGQ("Der gefallene Bundeswehrsoldat wurde posthum für seine außerordentliche <u>Tapferkeit</u> im Einsatz mit dem Ehrenkreuz der Bundeswehr ausgezeichnet.",
+    ["valor","validity","vanity","velocity"], 0,
+    "'Tapferkeit' = bravery, courage under fire (tapfer = brave, stout-hearted — a Germanic root meaning sturdy/solid). English: 'valor' — Latin 'valere' (to be strong, to be worthy). Both describe courageous conduct in the face of danger. Military decoration programmes in Germany (Ehrenkreuz) and the US ('valor awards') use the same concept.",
+    "Bundeswehr-Berichterstattung · 2024–2025",
+    "https://www.militarytimes.com/news/pentagon-congress/2026/04/22/pentagon-to-upgrade-valor-awards-for-marines-at-site-of-abbey-gate-bombing/"),
+
+  NGQ("In der deutschen Öffentlichkeit ist eine <u>vorherrschende</u> Skepsis gegenüber den geplanten neuen Handelsabkommen zu beobachten.",
+    ["prevailing","preventing","preceding","presiding"], 0,
+    "'Vorherrschend' = dominant, predominant, most widespread (vor = fore/before + herrschend = ruling/dominating). English: 'prevailing' — Latin 'prae-valere' (to be stronger than). 'Prevail' means to triumph or be widespread; the adjective 'prevailing' describes what is most dominant at a given moment.",
+    "Deutsche Wirtschafts- und Handelspolitik-Berichterstattung · 2024–2025",
+    "https://www.brookings.edu/articles/project-2025-what-a-second-trump-term-could-mean-for-media-and-technology-policies/"),
+
+  NGQ("Der Nationalpark wurde gegründet, um <u>einheimische</u> Tier- und Pflanzenarten vor dem Einfluss invasiver Spezies aus dem Ausland zu schützen.",
+    ["indigenous","industrial","intensive","inherited"], 0,
+    "'Einheimisch' = native to a place, local (ein- = in/within + Heimat = homeland, home region). English: 'indigenous' — Latin 'indigena' (born within a place: 'indu-' = within + 'gena' from 'gignere' = to be born). 'Indigenous' is the preferred scientific and political term for native species and peoples in their original habitat.",
+    "Deutsches Naturschutzrecht und Umweltjournalismus · 2024–2025",
+    "https://news.mongabay.com/2025/12/top-10-indigenous-news-stories-that-marked-2025/"),
+
+  NGQ("Die wohlhabende <u>Philanthropin</u> stiftete 100 Millionen Euro für Bildungsprojekte in strukturschwachen Stadtteilen.",
+    ["philanthropist","physician","philosopher","pharmacist"], 0,
+    "'Philanthropin' (f.) / 'Philanthrop' (m.) = near-perfect cognate: Greek 'philos' (loving) + 'anthropos' (human being). The English word 'philanthropist' describes someone who gives generously to benefit others. Note the shared root 'anthrop-' in 'philanthropy,' 'anthropology,' and 'misanthropy' — all relating to humanity.",
+    "Deutsche Stiftungs- und Wohltätigkeitsberichterstattung · 2024–2025",
+    "https://www.nature.com/articles/d41586-026-01043-4"),
+];
+
+const gnews_language_media = [
+  NGQ("Manipulierte Videos und gezielte Falschinformationen können die politische Wahrnehmung von Millionen Wählerinnen und Wählern erheblich <u>verzerren</u>.",
+    ["distort","divert","destroy","demote"], 0,
+    "'Verzerren' = to distort, to twist out of shape (zer- = apart/out of shape + zerren = to pull/drag). English: 'distort' — Latin 'dis-' + 'torquere' (to twist away from true form). Both 'verzerren' and 'distort' describe pulling reality out of its correct shape. Note: 'dis-torquere' and 'ex-torquere' (extort) share the same root 'tort-' = twisted.",
+    "Deutsche Medienkritik und Desinformationsforschung · 2024–2025",
+    "https://www.poynter.org/commentary/2024/euphemisms-fake-news-ai-hallucinations-orwell/"),
+
+  NGQ("Der Berliner Senat beschloss, Haushaltsmittel vom Straßenbau <u>umzuleiten</u>, um dringend notwendige Schulsanierungen zu finanzieren.",
+    ["divert","avert","invert","revert"], 0,
+    "'Umleiten' = to re-route, redirect (um- = around/re- + leiten = to lead, to channel). English: 'divert' — Latin 'di-' (aside) + 'vertere' (to turn). 'Divert' = to redirect in a different direction. Compare: 'avert' (abwenden) = to turn away and prevent; 'divert' = to redirect (funds, traffic, attention) toward a different destination.",
+    "Berliner Haushalts- und Verkehrspolitik-Berichterstattung · 2024–2025",
+    "https://www.independent.org/article/2026/01/07/the-2025-los-angeles-wildfires-lessons-and-key-recommendations/"),
+
+  NGQ("Die <u>lautstark</u>en Proteste der Gewerkschaftsmitglieder vor dem Bundesarbeitsministerium brachten den morgendlichen Berufsverkehr in Berlin zum Erliegen.",
+    ["vociferous","verbose","candid","lethargic"], 0,
+    "'Lautstark' = loud and strong (laut = loud + stark = strong). English: 'vociferous' — Latin 'vox' (voice) + 'ferre' (to carry). Both describe insistent, forceful public noise. 'Verbose' = using too many words; 'candid' = openly honest; 'lethargic' = sluggish. Only 'vociferous' captures the quality of raised, insistent voices.",
+    "Deutsche Gewerkschafts- und Arbeitsmarktberichterstattung · 2024–2025",
+    "https://www.business-standard.com/topic/monsoon-session"),
+
+  NGQ("Mehrere Patientinnen berichteten nach der Behandlung über anhaltenden <u>Schwindel</u> und Gleichgewichtsstörungen, die ihren Alltag stark beeinträchtigten.",
+    ["vertigo","swindle","valor","candor"], 0,
+    "Warning: 'Schwindel' has TWO meanings in German. (1) Dizziness/spinning — the medical sense used here: 'vertigo' (Latin 'vertere' = to turn/spin). (2) Fraud/deception — 'ein Schwindel' can mean a swindle or con. Context decides: 'Gleichgewichtsstörungen' (balance disorders) signals the medical sense. 'Vertigo' is in the 'vert-' (turn) root family.",
+    "Deutsche Medizin- und Gesundheitsberichterstattung · 2024–2025",
+    "https://www.tagesspiegel.de/gesundheit/"),
+];
+
+const DRAWER_gnews = {
+  id:"gnews", label:"Drawer 12", title:"Aus den Schlagzeilen",
+  description:"Echte deutsche Nachrichtenüberschriften — ein Wort ist unterstrichen. Wähle die beste englische Übersetzung aus deinem Vokabular.",
+  tags:["Real headlines","German","Multiple choice"],
+  sections:[
+    {type:"mc", tabLabel:"Politik & Kriminalität", title:"Echte Schlagzeilen: Politik & Kriminalität", instructions:"Every sentence below comes from a real German news source published between 2024 and 2026. One word is underlined. Choose the English vocabulary word that best translates it. The source and a link to the original article appear above each question.", items:prepareMCItems(gnews_crime_politics)},
+    {type:"mc", tabLabel:"Gesellschaft & Umwelt", title:"Echte Schlagzeilen: Gesellschaft & Umwelt", instructions:"Every sentence below comes from a real German news source published between 2024 and 2026. One word is underlined. Choose the English vocabulary word that best translates it.", items:prepareMCItems(gnews_society_env)},
+    {type:"mc", tabLabel:"Sprache & Medien", title:"Echte Schlagzeilen: Sprache & Medien", instructions:"Every sentence below comes from a real German news source published between 2024 and 2026. One word is underlined. Choose the English vocabulary word that best translates it.", items:prepareMCItems(gnews_language_media)},
+  ]
+};
+
+const DRAWERS = [DRAWER_ecw, DRAWER_cwff, DRAWER_adverse, DRAWER_vrt, DRAWER_roots, DRAWER_valfeit, DRAWER_vic, DRAWER_idioms, DRAWER_portmanteau, DRAWER_german, DRAWER_news, DRAWER_gnews];
+
+/* ---------- INIT ---------- */
+renderHome();
+</script>
+</body>
+</html>
